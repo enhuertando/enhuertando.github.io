@@ -349,43 +349,15 @@ input, textarea, select {
 
 }
 
+
 /* ==========================================
    ESPACIADO GENERAL Y LEGIBILIDAD
    ========================================== */
 
 main {
-  width: min(100% - 48px, 1100px);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Espacio para los textos largos */
-main p,
-main li {
-  line-height: 1.7;
-}
-
-/* Separación entre secciones */
-main section {
-  margin-bottom: 48px;
-}
-
-/* En pantallas pequeñas */
-@media (max-width: 600px) {
-  main {
-    width: calc(100% - 32px);
-  }
-
-   /* ==========================================
-   ESPACIADO GENERAL DE LA PORTADA
-   ========================================== */
-
-main {
-    width: calc(100% - 48px);
-    max-width: 1100px;
+    width: min(100% - 48px, 1100px);
     margin-left: auto;
     margin-right: auto;
-    box-sizing: border-box;
 }
 
 main p,
@@ -393,13 +365,11 @@ main li {
     line-height: 1.7;
 }
 
-@media (max-width: 600px) {
-    main {
-        width: calc(100% - 32px);
-    }
+main section {
+    margin-bottom: 48px;
 }
 
-   
+
 /* ==========================================
    PORTADA ENHUERTANDO
    Identidad: Milpa insurrecta
@@ -536,7 +506,16 @@ main li {
     line-height: 1.7;
 }
 
-/* ADAPTACIÓN A CELULARES */
+
+/* ==========================================
+   ADAPTACIÓN A TABLETAS Y CELULARES
+   ========================================== */
+
+@media (max-width: 900px) {
+    .home-page {
+        width: calc(100% - 40px);
+    }
+}
 
 @media (max-width: 650px) {
 
@@ -566,10 +545,8 @@ main li {
         padding: 25px;
         margin-top: 20px;
     }
-}
 
-
-  main section {
-    margin-bottom: 32px;
-  }
+    main section {
+        margin-bottom: 32px;
+    }
 }
