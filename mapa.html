@@ -262,54 +262,79 @@ fetch(API)
 
 });
 
+
 function llenarFiltros(){
 
     // Cargar municipios desde el archivo JSON
-fetch("https://enhuertando.github.io/municipios_oaxaca.json")
-  .then(response => response.json())
-  .then(municipios => {
+    fetch("https://enhuertando.github.io/municipios_oaxaca.json")
+        .then(response => response.json())
+        .then(municipios => {
+            filtroMunicipio.innerHTML = '<option value="">Todos</option>';
 
-    municipios.forEach(municipio => {
+            municipios.forEach(municipio => {
+                filtroMunicipio.innerHTML +=
+                    `<option value="${municipio}">${municipio}</option>`;
+            });
+        })
+        .catch(error => {
+            console.error("Error cargando municipios:", error);
+        });
 
-      filtroMunicipio.innerHTML +=
-        `<option value="${municipio}">${municipio}</option>`;
 
+    // OPCIONES DE TIPO DE INICIATIVA
+    const tipos = [
+        "Huerto familiar",
+        "Huerto comunitario",
+        "Huerto escolar",
+        "Huerto comercial",
+        "Mercado o tianguis",
+        "Tienda",
+        "Organización civil",
+        "Colectiva o colectivo",
+        "Cooperativa",
+        "Banco o intercambio de semillas",
+        "Proyecto educativo o conversatorios",
+        "Cocina o restaurante",
+        "Espacio demostrativo",
+        "Otro"
+    ];
+
+    filtroTipo.innerHTML = '<option value="">Todos</option>';
+
+    tipos.forEach(tipo => {
+        filtroTipo.innerHTML +=
+            `<option value="${tipo}">${tipo}</option>`;
     });
 
-  })
-  .catch(error => {
-    console.error("Error cargando municipios:", error);
-  });
 
-    const tipos=new Set();
+    // OPCIONES DE QUÉ PODEMOS ENCONTRAR
+    const ofrece = [
+        "Talleres",
+        "Capacitación",
+        "Trueque o intercambio",
+        "Venta de alimentos",
+        "Venta de plantas",
+        "Venta de semillas",
+        "Intercambio de semillas",
+        "Composta o lombricomposta",
+        "Insumos para siembra",
+        "Asesoría técnica",
+        "Voluntariado",
+        "Actividades comunitarias",
+        "Actividades artísticas",
+        "Consumo local",
+        "Productos listos para consumir"
+    ];
 
-    registros.forEach(r=>{
+    filtroOfrece.innerHTML = '<option value="">Todos</option>';
 
-        r.tipo_iniciativa.forEach(t=>tipos.add(t));
-
-    });
-
-    [...tipos].sort().forEach(t=>{
-
-        filtroTipo.innerHTML+=`<option>${t}</option>`;
-
-    });
-
-    const ofrece=new Set();
-
-    registros.forEach(r=>{
-
-        r.ofrece.forEach(o=>ofrece.add(o));
-
-    });
-
-    [...ofrece].sort().forEach(o=>{
-
-        filtroOfrece.innerHTML+=`<option>${o}</option>`;
-
+    ofrece.forEach(opcion => {
+        filtroOfrece.innerHTML +=
+            `<option value="${opcion}">${opcion}</option>`;
     });
 
 }
+
 
 function pintar(){
 
