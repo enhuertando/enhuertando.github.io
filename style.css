@@ -376,6 +376,29 @@ main section {
     width: calc(100% - 32px);
   }
 
+   /* ==========================================
+   ESPACIADO GENERAL DE LA PORTADA
+   ========================================== */
+
+main {
+    width: calc(100% - 48px);
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+main p,
+main li {
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: calc(100% - 32px);
+    }
+}
+
   main section {
     margin-bottom: 32px;
   }
