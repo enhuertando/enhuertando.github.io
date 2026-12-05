@@ -1,267 +1,235 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Mapa Enhuertando</title>
+/* ==========================================
+   MILPA INSURRECTA
+   Identidad tipográfica y diseño responsivo
+   ========================================== */
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+/* 1. CARGA DE TIPOGRAFÍAS */
 
-<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap');
 
-html,body{
-    margin:0;
-    height:100%;
-    font-family:Arial,sans-serif;
+
+/* 2. VARIABLES GLOBALES */
+
+:root {
+  /* Tipografías */
+  --font-heading: 'Archivo Black', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', sans-serif;
+
+  /* Paleta Milpa insurrecta */
+  --color-black: #292B25;
+  --color-paper: #F0EBDD;
+  --color-red: #A63D32;
+  --color-yellow: #D6B94C;
+  --color-green: #465B42;
+  --color-gray: #A9A18E;
+
+  /* Espaciados */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Ancho máximo de lectura */
+  --content-width: 1200px;
 }
 
-header{
-    padding:18px;
-    background:#3d7d3b;
-    color:white;
+
+/* 3. CONFIGURACIÓN GENERAL */
+
+* {
+  box-sizing: border-box;
 }
 
-header h2{
-    margin-top:0;
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
-#contenedor{
-    display:flex;
-    height:calc(100vh - 130px);
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-paper);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-#panel{
-    width:320px;
-    overflow-y:auto;
-    border-right:1px solid #ddd;
-    padding:15px;
-    box-sizing:border-box;
-    background:#fafafa;
+
+/* 4. TÍTULOS Y ENCABEZADOS */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-black);
+  margin-top: 0;
+  text-wrap: balance;
 }
 
-#map{
-    flex:1;
+h1 {
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  margin-bottom: 1.5rem;
 }
 
-select{
-    width:100%;
-    padding:6px;
-    margin-bottom:12px;
+h2 {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  margin-bottom: 1.2rem;
 }
 
-.iniciativa{
-    cursor:pointer;
-    padding:8px;
-    border-bottom:1px solid #ddd;
+h3 {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  margin-bottom: 1rem;
 }
 
-.iniciativa:hover{
-    background:#eef6ee;
+h4 {
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
 }
 
-</style>
 
-</head>
+/* 5. TEXTOS Y ELEMENTOS DE LECTURA */
 
-<body>
-
-<header>
-
-<h2>Mapa de iniciativas agroecológicas</h2>
-
-<p>
-¡Bienvenida, bienvenido, bienvenide! <br>
-En este mapa encontrarás diversas iniciativas agroecológicas ubicadas en la ciudad de Oaxaca y sus alrededores.
-
-Si deseas agregar una iniciativa, puedes registrarla dando
-<a href="https://enhuertando.github.io/registro" target="_self">clic aquí</a>.
-
-Para cualquier duda, contáctanos en enhuertando@gmail.com
-</p>
-
-</header>
-
-<div id="contenedor">
-
-<div id="panel">
-
-<h3>Filtros</h3>
-
-<label>Municipio</label>
-
-<select id="filtroMunicipio">
-<option value="">Todos</option>
-</select>
-
-<label>Tipo de iniciativa</label>
-
-<select id="filtroTipo">
-<option value="">Todos</option>
-</select>
-
-<label>¿Qué podemos encontrar?</label>
-
-<select id="filtroOfrece">
-<option value="">Todos</option>
-</select>
-
-<hr>
-
-<h3>Iniciativas registradas</h3>
-
-<div id="lista"></div>
-
-</div>
-
-<div id="map"></div>
-
-</div>
-
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-
-<script>
-
-const API="https://script.google.com/macros/s/AKfycbw8SQny-cmewKlxyiGb5E5LQTlxsQ8P5YSmKn_G9h8fvE121EmSeYCbmJkfMV1Djb-F/exec";
-
-const mapa=L.map("map").setView([17.07,-96.72],8);
-
-L.tileLayer(
-"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-{
-attribution:"© OpenStreetMap"
+p, li, td, th, label, input, textarea, select, button {
+  font-family: var(--font-body);
 }
-).addTo(mapa);
 
-let registros=[];
-let markers=[];
+p {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
 
-fetch(API)
-.then(r=>r.json())
-.then(datos=>{
+small, .caption, .metadata {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
 
-    registros=datos;
 
-    llenarFiltros();
+/* 6. ENLACES */
 
-    pintar();
+a {
+  color: var(--color-red);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
 
-});
+a:hover {
+  color: var(--color-green);
+}
 
-function llenarFiltros(){
 
-    // Cargar municipios desde el archivo JSON
-fetch("https://enhuertando.github.io/municipios_oaxaca.json")
-  .then(response => response.json())
-  .then(municipios => {
+/* 7. BOTONES */
 
-    municipios.forEach(municipio => {
+button, .button {
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
 
-      filtroMunicipio.innerHTML +=
-        `<option value="${municipio}">${municipio}</option>`;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 3px;
+}
 
-    });
 
-  })
-  .catch(error => {
-    console.error("Error cargando municipios:", error);
-  });
+/* 8. IMÁGENES Y CONTENIDO MULTIMEDIA */
 
-    const tipos=new Set();
+img, video, iframe {
+  max-width: 100%;
+}
 
-    registros.forEach(r=>{
+img {
+  height: auto;
+}
 
-        r.tipo_iniciativa.forEach(t=>tipos.add(t));
 
-    });
+/* 9. CONTENEDOR PRINCIPAL */
 
-    [...tipos].sort().forEach(t=>{
+.container {
+  width: min(100% - 3rem, var(--content-width));
+  margin-inline: auto;
+}
 
-        filtroTipo.innerHTML+=`<option>${t}</option>`;
 
-    });
+/* 10. DISEÑO RESPONSIVO: TABLETAS */
 
-    const ofrece=new Set();
+@media (max-width: 900px) {
 
-    registros.forEach(r=>{
+  :root {
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+  }
 
-        r.ofrece.forEach(o=>ofrece.add(o));
-
-    });
-
-    [...ofrece].sort().forEach(o=>{
-
-        filtroOfrece.innerHTML+=`<option>${o}</option>`;
-
-    });
+  .container {
+    width: min(100% - 2.5rem, var(--content-width));
+  }
 
 }
 
-function pintar(){
 
-    markers.forEach(m=>mapa.removeLayer(m));
+/* 11. DISEÑO RESPONSIVO: CELULARES */
 
-    markers=[];
+@media (max-width: 600px) {
 
-    lista.innerHTML="";
+  html {
+    font-size: 15px;
+  }
 
-    const mun=filtroMunicipio.value;
+  body {
+    line-height: 1.6;
+  }
 
-    const tipo=filtroTipo.value;
+  h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
 
-    const of=filtroOfrece.value;
+  h2 {
+    font-size: clamp(1.6rem, 7vw, 2.3rem);
+  }
 
-    registros.forEach(reg=>{
+  h3 {
+    font-size: 1.4rem;
+  }
 
-        if(mun && reg.municipio!==mun) return;
+  .container {
+    width: calc(100% - 2rem);
+  }
 
-        if(tipo && !reg.tipo_iniciativa.includes(tipo)) return;
+  img {
+    border-radius: 4px;
+  }
 
-        if(of && !reg.ofrece.includes(of)) return;
-
-        const mk=L.marker([reg.latitud,reg.longitud]).addTo(mapa);
-
-        mk.bindPopup(
-
-            "<b>"+reg.nombre+"</b><br><br>"+
-
-            "<b>Descripción:</b><br>"+(reg.descripcion||"")+"<br><br>"+
-
-            "<b>Tipo:</b><br>"+reg.tipo_iniciativa.join(", ")+"<br><br>"+
-
-            "<b>¿Qué podemos encontrar?</b><br>"+reg.ofrece.join(", ")+"<br><br>"+
-
-            "<b>Contacto:</b><br>"+(reg.contacto_publico||"")
-
-        );
-
-        markers.push(mk);
-
-        const div=document.createElement("div");
-
-        div.className="iniciativa";
-
-        div.textContent=reg.nombre;
-
-        div.onclick=function(){
-
-            mapa.setView([reg.latitud,reg.longitud],15);
-
-            mk.openPopup();
-
-        };
-
-        lista.appendChild(div);
-
-    });
+  /* Evita desbordamientos horizontales */
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 
 }
 
-filtroMunicipio.onchange=pintar;
-filtroTipo.onchange=pintar;
-filtroOfrece.onchange=pintar;
 
-</script>
+/* 12. ACCESIBILIDAD: MOVIMIENTO REDUCIDO */
 
-</body>
-</html>
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
