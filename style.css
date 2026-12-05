@@ -348,3 +348,35 @@ input, textarea, select {
   }
 
 }
+
+/* ==========================================
+   ESPACIADO GENERAL Y LEGIBILIDAD
+   ========================================== */
+
+main {
+  width: min(100% - 48px, 1100px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Espacio para los textos largos */
+main p,
+main li {
+  line-height: 1.7;
+}
+
+/* Separación entre secciones */
+main section {
+  margin-bottom: 48px;
+}
+
+/* En pantallas pequeñas */
+@media (max-width: 600px) {
+  main {
+    width: calc(100% - 32px);
+  }
+
+  main section {
+    margin-bottom: 32px;
+  }
+}
