@@ -1,28 +1,60 @@
 
-/* ==========================================
+/* ============================================
    MILPA INSURRECTA
-   Identidad tipográfica y diseño responsivo
-   ========================================== */
+   Sistema de diseño del sitio
+   Agricultura urbana en Oaxaca
+   ============================================ */
 
-/* 1. CARGA DE TIPOGRAFÍAS */
+
+/* --------------------------------------------
+   1. TIPOGRAFÍAS
+   -------------------------------------------- */
 
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap');
 
 
-/* 2. VARIABLES GLOBALES */
+/* --------------------------------------------
+   2. PALETA DE COLORES
+   -------------------------------------------- */
 
 :root {
+
+  /* Colores principales */
+  --color-black: #292B25;   /* Negro carbón */
+  --color-paper: #F0EBDD;   /* Papel revolución */
+  --color-red: #A63D32;     /* Rojo imprenta */
+  --color-yellow: #D6B94C;  /* Amarillo cartel */
+  --color-green: #465B42;   /* Verde monte */
+  --color-gray: #A9A18E;    /* Gris papel */
+
+  /* Aplicaciones de color */
+  --background: var(--color-paper);
+  --text-color: var(--color-black);
+  --heading-color: var(--color-black);
+  --link-color: var(--color-red);
+  --accent-color: var(--color-yellow);
+  --primary-color: var(--color-green);
+
   /* Tipografías */
   --font-heading: 'Archivo Black', sans-serif;
   --font-body: 'Atkinson Hyperlegible Next', sans-serif;
 
-  /* Paleta Milpa insurrecta */
-  --color-black: #292B25;
-  --color-paper: #F0EBDD;
-  --color-red: #A63D32;
-  --color-yellow: #D6B94C;
-  --color-green: #465B42;
-  --color-gray: #A9A18E;
+
+  /* ------------------------------------------
+     3. ESCALA TIPOGRÁFICA
+     ------------------------------------------ */
+
+  /* Títulos principales */
+  --text-h1: clamp(2.5rem, 6vw, 4.5rem);
+  --text-h2: clamp(2rem, 4.5vw, 3.2rem);
+  --text-h3: clamp(1.5rem, 3vw, 2.2rem);
+  --text-h4: clamp(1.25rem, 2.5vw, 1.7rem);
+
+  /* Textos */
+  --text-large: clamp(1.125rem, 1.5vw, 1.3rem);
+  --text-base: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
 
   /* Espaciados */
   --space-xs: 0.5rem;
@@ -31,12 +63,15 @@
   --space-lg: 2.5rem;
   --space-xl: 4rem;
 
-  /* Ancho máximo de lectura */
+  /* Ancho máximo de contenido */
   --content-width: 1200px;
+
 }
 
 
-/* 3. CONFIGURACIÓN GENERAL */
+/* --------------------------------------------
+   4. CONFIGURACIÓN GENERAL
+   -------------------------------------------- */
 
 * {
   box-sizing: border-box;
@@ -50,52 +85,56 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--color-paper);
-  color: var(--color-black);
+  background-color: var(--background);
+  color: var(--text-color);
   font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: var(--text-base);
   line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 
-/* 4. TÍTULOS Y ENCABEZADOS */
+/* --------------------------------------------
+   5. ENCABEZADOS
+   -------------------------------------------- */
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 400;
+  color: var(--heading-color);
   line-height: 1.15;
-  color: var(--color-black);
   margin-top: 0;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  font-size: var(--text-h1);
   margin-bottom: 1.5rem;
 }
 
 h2 {
-  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-size: var(--text-h2);
   margin-bottom: 1.2rem;
 }
 
 h3 {
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-size: var(--text-h3);
   margin-bottom: 1rem;
 }
 
 h4 {
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-size: var(--text-h4);
+  margin-bottom: 0.8rem;
 }
 
 
-/* 5. TEXTOS Y ELEMENTOS DE LECTURA */
+/* --------------------------------------------
+   6. TEXTOS
+   -------------------------------------------- */
 
-p, li, td, th, label, input, textarea, select, button {
+p, li, td, th, label {
   font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 p {
@@ -103,17 +142,47 @@ p {
   margin-bottom: 1.2rem;
 }
 
-small, .caption, .metadata {
-  font-size: 0.875rem;
+.lead {
+  font-size: var(--text-large);
+  line-height: 1.6;
+}
+
+.small-text {
+  font-size: var(--text-small);
+}
+
+.caption {
+  font-size: var(--text-caption);
   line-height: 1.5;
 }
 
 
-/* 6. ENLACES */
+/* --------------------------------------------
+   7. NAVEGACIÓN
+   -------------------------------------------- */
+
+nav, nav a {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+nav a {
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--color-red);
+}
+
+
+/* --------------------------------------------
+   8. ENLACES
+   -------------------------------------------- */
 
 a {
-  color: var(--color-red);
-  text-decoration-thickness: 1.5px;
+  color: var(--link-color);
   text-underline-offset: 3px;
 }
 
@@ -122,62 +191,111 @@ a:hover {
 }
 
 
-/* 7. BOTONES */
+/* --------------------------------------------
+   9. BOTONES
+   -------------------------------------------- */
 
 button, .button {
   font-family: var(--font-body);
+  font-size: var(--text-base);
   font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background-color: var(--color-green);
+  color: var(--color-paper);
   cursor: pointer;
-  transition: background-color 0.2s ease,
-              color 0.2s ease;
+  transition: 0.2s ease;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--color-red);
-  outline-offset: 3px;
+button:hover, .button:hover {
+  background-color: var(--color-red);
+  color: white;
 }
 
 
-/* 8. IMÁGENES Y CONTENIDO MULTIMEDIA */
-
-img, video, iframe {
-  max-width: 100%;
-}
-
-img {
-  height: auto;
-}
-
-
-/* 9. CONTENEDOR PRINCIPAL */
+/* --------------------------------------------
+   10. CONTENEDORES Y SECCIONES
+   -------------------------------------------- */
 
 .container {
   width: min(100% - 3rem, var(--content-width));
   margin-inline: auto;
 }
 
+section {
+  padding-block: var(--space-xl);
+}
 
-/* 10. DISEÑO RESPONSIVO: TABLETAS */
+.bg-green {
+  background-color: var(--color-green);
+  color: var(--color-paper);
+}
+
+.bg-red {
+  background-color: var(--color-red);
+  color: white;
+}
+
+.bg-yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+}
+
+.bg-dark {
+  background-color: var(--color-black);
+  color: var(--color-paper);
+}
+
+
+/* --------------------------------------------
+   11. IMÁGENES
+   -------------------------------------------- */
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  display: block;
+}
+
+
+/* --------------------------------------------
+   12. FORMULARIOS Y ACCESIBILIDAD
+   -------------------------------------------- */
+
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+
+/* --------------------------------------------
+   13. TABLETAS
+   -------------------------------------------- */
 
 @media (max-width: 900px) {
 
   :root {
-    --space-lg: 2rem;
     --space-xl: 3rem;
   }
 
   .container {
-    width: min(100% - 2.5rem, var(--content-width));
+    width: calc(100% - 2.5rem);
   }
 
 }
 
 
-/* 11. DISEÑO RESPONSIVO: CELULARES */
+/* --------------------------------------------
+   14. CELULARES
+   -------------------------------------------- */
 
 @media (max-width: 600px) {
 
@@ -185,41 +303,38 @@ img {
     font-size: 15px;
   }
 
-  body {
-    line-height: 1.6;
-  }
+  :root {
+    --text-h1: 2.3rem;
+    --text-h2: 1.8rem;
+    --text-h3: 1.4rem;
+    --text-h4: 1.2rem;
 
-  h1 {
-    font-size: clamp(2rem, 10vw, 3rem);
-  }
+    --text-large: 1.1rem;
+    --text-base: 1rem;
+    --text-small: 0.875rem;
+    --text-caption: 0.75rem;
 
-  h2 {
-    font-size: clamp(1.6rem, 7vw, 2.3rem);
-  }
-
-  h3 {
-    font-size: 1.4rem;
+    --space-xl: 2.5rem;
   }
 
   .container {
     width: calc(100% - 2rem);
   }
 
-  img {
-    border-radius: 4px;
+  section {
+    padding-block: var(--space-lg);
   }
 
-  /* Evita desbordamientos horizontales */
-  table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
+  button, .button {
+    min-height: 44px;
   }
 
 }
 
 
-/* 12. ACCESIBILIDAD: MOVIMIENTO REDUCIDO */
+/* --------------------------------------------
+   15. REDUCIR ANIMACIONES
+   -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
 
