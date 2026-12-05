@@ -230,6 +230,15 @@ Para cualquier duda, contáctanos en enhuertando@gmail.com
 const API="https://script.google.com/macros/s/AKfycbw8SQny-cmewKlxyiGb5E5LQTlxsQ8P5YSmKn_G9h8fvE121EmSeYCbmJkfMV1Djb-F/exec";
 
 const mapa=L.map("map").setView([17.07,-96.72],8);
+   // Ajustar el mapa al tamaño real de su contenedor
+setTimeout(function() {
+    mapa.invalidateSize();
+}, 300);
+
+// Reajustar cuando cambia el tamaño de pantalla
+window.addEventListener("resize", function() {
+    mapa.invalidateSize();
+});
 
 L.tileLayer(
 "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
