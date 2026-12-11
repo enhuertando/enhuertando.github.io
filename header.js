@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
   const headerContainer = document.getElementById("site-header");
@@ -7,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  fetch("header.html")
+  fetch("/header.html")
     .then(function (response) {
       if (!response.ok) {
         throw new Error("No se pudo cargar el encabezado");

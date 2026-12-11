@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} | Enhuertando</title>
+  <meta name="description" content="{{ page.excerpt | default: page.title | strip_html | escape }}">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/header.css">
+  <link rel="stylesheet" href="/blog.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="blog-post-page">
+    <article class="blog-article">
+      <a class="blog-back" href="/blog/">← VOLVER A LA BITÁCORA</a>
+
+      <p class="blog-meta blog-article-meta">
+        {% if page.category %}
+          <span>{{ page.category | escape }}</span>
+        {% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">
+          {{ page.date | date: "%d/%m/%Y" }}
+        </time>
+      </p>
+
+      <h1>{{ page.title | escape }}</h1>
+
+      {% if page.excerpt %}
+        <p class="blog-article-lead">{{ page.excerpt | escape }}</p>
+      {% endif %}
+
+      {% if page.cover %}
+        <figure class="blog-cover">
+          <img src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }}">
+        </figure>
+      {% endif %}
+
+      <div class="blog-article-body">
+        {{ content }}
+      </div>
+
+      <footer class="blog-article-footer">
+        <a class="blog-back" href="/blog/">← VOLVER A LA BITÁCORA</a>
+      </footer>
+    </article>
+  </main>
+
+  <script src="/header.js"></script>
+</body>
+</html>
