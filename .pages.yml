@@ -1,0 +1,62 @@
+media:
+  input: assets/img/blog
+  output: /assets/img/blog
+
+content:
+  - name: posts
+    label: Entradas del blog
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{title}.md"
+    create:
+      label: Nueva entrada
+    view:
+      primary: title
+      fields: [title, date, category, published]
+      sort: [date, title]
+      search: [title, category, excerpt]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: category
+        label: Categoría
+        type: select
+        default: Experiencias
+        options:
+          values:
+            - Experiencias
+            - Reflexiones
+            - Investigación
+            - Agroecología
+            - Recursos
+            - Convocatorias
+      - name: excerpt
+        label: Resumen breve
+        type: text
+        description: Una o dos frases para presentar la entrada en la portada del blog.
+      - name: cover
+        label: Fotografía de portada
+        type: image
+        description: Imagen opcional. Se guardará en assets/img/blog.
+      - name: published
+        label: Publicar esta entrada
+        type: boolean
+        default: true
+        description: Desactiva esta opción para guardar la entrada sin mostrarla todavía en el blog.
+      - name: body
+        label: Contenido
+        type: rich-text
+        required: true
+
+settings:
+  content:
+    merge: true

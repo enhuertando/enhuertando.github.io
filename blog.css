@@ -1,0 +1,234 @@
+/* ==========================================
+   BITÁCORA ENHUERTANDO
+   Identidad: Milpa insurrecta
+   ========================================== */
+
+.blog-page,
+.blog-post-page {
+  width: min(100% - 48px, 1050px);
+  margin: 0 auto;
+  padding: 48px 0 76px;
+}
+
+.blog-intro {
+  padding: 18px 0 36px;
+  border-bottom: 3px solid var(--color-black);
+  margin-bottom: 34px;
+}
+
+.blog-eyebrow {
+  color: var(--color-red);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.blog-intro h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  margin-bottom: 18px;
+}
+
+.blog-lead {
+  max-width: 720px;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.blog-list {
+  display: grid;
+  gap: 26px;
+}
+
+.blog-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.4fr);
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid var(--color-gray);
+}
+
+.blog-card-image {
+  display: block;
+  min-height: 230px;
+  background: var(--color-green);
+}
+
+.blog-card-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+}
+
+.blog-card-content {
+  padding: 26px 30px;
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  color: var(--color-green);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.blog-meta span {
+  color: var(--color-red);
+}
+
+.blog-card h2 {
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  margin-bottom: 12px;
+}
+
+.blog-card h2 a {
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+.blog-card h2 a:hover {
+  color: var(--color-red);
+}
+
+.blog-excerpt {
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.blog-read-more,
+.blog-back {
+  display: inline-block;
+  color: var(--color-red);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 4px;
+}
+
+.blog-read-more:hover,
+.blog-back:hover {
+  color: var(--color-green);
+}
+
+.blog-empty {
+  padding: 34px;
+  background: var(--color-yellow);
+  border-left: 8px solid var(--color-black);
+}
+
+.blog-empty h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  margin-bottom: 12px;
+}
+
+.blog-empty p {
+  max-width: 720px;
+  margin-bottom: 0;
+}
+
+.blog-article {
+  max-width: 790px;
+  margin: 0 auto;
+}
+
+.blog-article .blog-back {
+  margin-bottom: 34px;
+}
+
+.blog-article-meta {
+  margin-top: 18px;
+}
+
+.blog-article h1 {
+  font-size: clamp(2.3rem, 6vw, 4.3rem);
+  margin-bottom: 18px;
+}
+
+.blog-article-lead {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--color-green);
+  margin-bottom: 28px;
+}
+
+.blog-cover {
+  margin: 28px 0 34px;
+}
+
+.blog-cover img {
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+}
+
+.blog-article-body {
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.blog-article-body h2,
+.blog-article-body h3 {
+  margin-top: 2.2rem;
+}
+
+.blog-article-body p {
+  margin-bottom: 1.35rem;
+}
+
+.blog-article-body img {
+  margin: 26px auto;
+  max-height: 620px;
+  object-fit: contain;
+}
+
+.blog-article-body blockquote {
+  margin: 28px 0;
+  padding: 12px 24px;
+  border-left: 6px solid var(--color-red);
+  background: rgba(214, 185, 76, 0.22);
+  font-size: 1.08rem;
+}
+
+.blog-article-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 2px solid var(--color-gray);
+}
+
+@media (max-width: 700px) {
+  .blog-page,
+  .blog-post-page {
+    width: calc(100% - 32px);
+    padding-top: 30px;
+  }
+
+  .blog-card {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-card-image,
+  .blog-card-image img {
+    min-height: 190px;
+    max-height: 270px;
+  }
+
+  .blog-card-content {
+    padding: 22px;
+  }
+
+  .blog-lead,
+  .blog-article-lead {
+    font-size: 1.05rem;
+  }
+
+  .blog-empty {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,18 @@
+title: Enhuertando
+description: Bitácora de experiencias, reflexiones e iniciativas agroecológicas en Oaxaca.
+url: "https://enhuertando.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - .pages.yml
+  - BLOG-INSTRUCCIONES.md
