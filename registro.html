@@ -1,354 +1,813 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Registro Enhuertando</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<title>Registro de iniciativa | Enhuertando</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="header.css">
 
 <style>
-body { font-family: Arial; margin: 0; }
-.container { max-width: 900px; margin: auto; padding: 20px; }
+body {
+  font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif;
+  margin: 0;
+  color: #292B25;
+  background: #F0EBDD;
+}
 
-label { font-weight: bold; display:block; margin-top:15px; }
-input, textarea, select { width:100%; padding:8px; margin-top:5px; box-sizing: border-box; }
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 24px;
+}
+
+h2, h3 {
+  font-family: 'Archivo Black', Arial, sans-serif;
+}
+
+.intro, .ayuda {
+  line-height: 1.6;
+}
+
+.ayuda {
+  color: #55584e;
+  font-size: 0.95rem;
+  margin: 6px 0 14px;
+}
+
+.campo {
+  margin: 26px 0;
+}
+
+.campo > label,
+.pregunta {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #A9A18E;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font: inherit;
+  background: white;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.grupo-opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid #d2cbbb;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.55);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.opcion input {
+  margin-top: 4px;
+  flex-shrink: 0;
+  accent-color: #465B42;
+}
+
+.opcion strong {
+  display: block;
+}
+
+.opcion small {
+  display: block;
+  color: #626256;
+  margin-top: 3px;
+  font-size: 0.88rem;
+}
+
+.subtitulo-opciones {
+  font-weight: 700;
+  color: #465B42;
+  margin: 18px 0 9px;
+}
 
 #map {
   width: 100%;
-  height: 400px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border: 1px solid #ccc;
+  height: 380px;
+  margin: 12px 0;
+  border: 1px solid #A9A18E;
+  border-radius: 5px;
 }
 
-.small { font-size: 14px; color: #444; margin-bottom: 10px; }
-
-.pin-status { margin-top:10px; font-weight:bold; }
-
-button { margin-top:20px; padding:10px; cursor: pointer; }
-
-select[multiple] {
-  min-height: 160px;
+.pin-status {
+  font-weight: 700;
+  margin: 10px 0;
 }
 
 .checkbox-label {
-  font-weight: normal;
   display: flex;
   align-items: flex-start;
-  margin-top: 15px;
-  gap: 8px;
+  gap: 9px;
+  line-height: 1.5;
+  margin: 14px 0;
 }
 
-.checkbox-label input[type="checkbox"] {
-  width: auto;
-  margin-top: 0;
+.checkbox-label input {
+  margin-top: 5px;
   flex-shrink: 0;
-  margin-right: 8px;
+  accent-color: #465B42;
 }
 
-.checkbox-label span {
-  font-weight: normal;
+#turnstile {
+  margin: 22px 0;
+}
+
+button {
+  background: #A63D32;
+  color: white;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #843027;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#mensaje {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 4px;
+  display: none;
+  line-height: 1.5;
+}
+
+#mensaje.exito {
+  display: block;
+  background: #e2eadb;
+  border: 1px solid #465B42;
+}
+
+#mensaje.error {
+  display: block;
+  background: #f4dfdc;
+  border: 1px solid #A63D32;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 18px 15px;
+  }
+
+  .grupo-opciones {
+    grid-template-columns: 1fr;
+  }
+
+  #map {
+    height: 320px;
+  }
 }
 </style>
-  <link rel="stylesheet" href="header.css">
+
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async defer>
+</script>
 </head>
 
 <body>
+
 <div id="site-header"></div>
-<div class="container">
+
+<main class="container">
 
 <h2>Registro de iniciativa</h2>
 
-<p class="small">
-¡Hola! Gracias por sumar tu iniciativa a este mapa para que otras personas conozcan proyectos agroecológicos en Oaxaca y alrededores. 
-  No olvides consultar el Aviso de Privacidad que explica quién y cómo utilizamos los datos de este sitio.<br><br>
-Los campos con * son obligatorios.<br>
-Cualquier duda, escribe a: enhuertando@gmail.com
+<p class="intro">
+¡Hola! Gracias por sumar tu iniciativa a este mapa para que otras personas conozcan proyectos agroecológicos, comunitarios y de cuidado del territorio en Oaxaca y sus alrededores.
 </p>
 
-<!-- NOMBRE -->
-<label>1. Nombre de la iniciativa *</label>
-<input id="nombre" type="text"/>
-
-<!-- DESCRIPCION -->
-<label>2. Breve Descripción (opcional)</label>
-<textarea id="descripcion" placeholder="Describe brevemente la iniciativa (opcional)"></textarea>
-
-<!-- TIPO -->
-<label>3. Tipo de iniciativa * (puedes seleccionar más de una utilizando la tecla ctrl)</label>
-<select id="tipo" multiple>
-  <option>Huerto familiar</option>
-  <option>Huerto vecinal o comunitario</option>
-  <option>Huerto escolar</option>
-  <option>Huerto comercial</option>
-  <option>Mercado o tianguis</option>
-  <option>Tienda de productos agroecológicos</option>
-  <option>Organización civil</option>
-  <option>Colectiva o colectivo</option>
-  <option>Cooperativa de producción o consumo</option>
-  <option>Banco o intercambio de semillas</option>
-  <option>Proyecto educativo </option>
-  <option>Cocina o restaurante</option>
-  <option>Espacio demostrativo</option>
-  <option>Otro</option>
-</select>
-
-<!-- OFRECE -->
-<label>4. ¿Qué podemos encontrar en esta iniciativa? (opcional)</label>
-<select id="ofrece" multiple>
-  <option>Talleres</option>
-  <option>Capacitación</option>
-  <option>Trueque o intercambio</option>
-  <option>Venta de alimentos</option>
-  <option>Venta de plantas</option>
-  <option>Venta de semillas</option>
-  <option>Intercambio de semillas</option>
-  <option>Composta o lombricomposta</option>
-  <option>Insumos para siembra</option>
-  <option>Asesoría técnica</option>
-  <option>Voluntariado</option>
-  <option>Actividades comunitarias</option>
-  <option>Actividades artísticas</option>
-  <option>Consumo local</option>
-  <option>Productos listos para consumir</option>
-  <option>¡Amistades!</option>
-  <option>Otro</option>
-</select>
-
-<!-- MUNICIPIO -->
-<label>5. ¿En qué Municipio se ubica? *</label>
-<input id="busquedaMunicipio" placeholder="Escribe para buscar..." />
-<select id="municipio"></select>
-
-<!-- 6. UBICACIÓN -->
-<label>Ubicación de la iniciativa *</label>
-
-<p class="small">
-Haz clic sobre el mapa para indicar la ubicación de tu iniciativa.
+<p class="intro">
+Antes de registrar tu iniciativa, consulta nuestro
+<a href="aviso-de-privacidad.html">Aviso de Privacidad</a>.
+Los campos marcados con * son obligatorios.
 </p>
 
-<div class="checkbox-label">
-  <input type="checkbox" id="aproximada">
-  <span>Si no deseas dar una ubicación exacta, selecciona esta casilla y tu iniciativa aparecerá en el Zócalo de la ciudad de Oaxaca.</span>
+<p class="intro">
+Cualquier duda, escribe a:
+<a href="mailto:enhuertando@gmail.com">enhuertando@gmail.com</a>.
+</p>
+
+<form id="formulario">
+
+<div class="campo">
+<label for="nombre">1. Nombre de la iniciativa *</label>
+<input id="nombre" type="text" maxlength="180" required>
 </div>
+
+<div class="campo">
+<label for="descripcion">2. Breve descripción</label>
+<p class="ayuda">
+Cuéntanos brevemente qué hacen, cuál es su propósito o qué hace especial a esta iniciativa. (Opcional)
+</p>
+<textarea id="descripcion" maxlength="1500"
+placeholder="Describe brevemente la iniciativa..."></textarea>
+</div>
+
+<div class="campo">
+<span class="pregunta">3. Tipo de iniciativa *</span>
+<p class="ayuda">
+¿Qué tipo de proyecto, espacio, organización o experiencia es tu iniciativa? Puedes seleccionar varias opciones si realiza distintas actividades o pertenece a más de una categoría.
+</p>
+
+<div class="subtitulo-opciones">Huertos y agricultura urbana</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="tipo" value="Huerto familiar"><span>Huerto familiar</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Huerto vecinal o comunitario"><span>Huerto vecinal o comunitario</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Huerto escolar"><span>Huerto escolar</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Huerto comercial"><span>Huerto comercial</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Agricultura urbana y periurbana"><span>Agricultura urbana y periurbana</span></label>
+</div>
+
+<div class="subtitulo-opciones">Producción agroecológica</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="tipo" value="Unidad de producción agroecológica"><span>Unidad de producción agroecológica</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Parcela o milpa"><span>Parcela o milpa</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Producción agroforestal"><span>Producción agroforestal</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Producción pecuaria"><span>Producción pecuaria</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Producción apícola"><span>Producción apícola</span></label>
+</div>
+
+<div class="subtitulo-opciones">Comercialización y consumo</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="tipo" value="Mercado o tianguis agroecológico"><span>Mercado o tianguis agroecológico</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Tienda de productos agroecológicos"><span>Tienda de productos agroecológicos</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Cooperativa de consumo"><span>Cooperativa de consumo</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Grupo de consumo"><span>Grupo de consumo</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Restaurante o cocina"><span>Restaurante o cocina</span></label>
+</div>
+
+<div class="subtitulo-opciones">Educación y organización</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="tipo" value="Escuela de campo"><span>Escuela de campo</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Proyecto educativo"><span>Proyecto educativo</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Espacio demostrativo"><span>Espacio demostrativo</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Centro de formación"><span>Centro de formación</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Colectiva o colectivo"><span>Colectiva o colectivo</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Organización civil"><span>Organización civil</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Cooperativa de producción"><span>Cooperativa de producción</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Red de productores"><span>Red de productores</span></label>
+</div>
+
+<div class="subtitulo-opciones">Semillas, biodiversidad y residuos</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="tipo" value="Banco de semillas"><span>Banco de semillas</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Vivero"><span>Vivero</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Centro de compostaje"><span>Centro de compostaje</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Manejo de residuos orgánicos"><span>Manejo de residuos orgánicos</span></label>
+</div>
+
+<div class="subtitulo-opciones">Agua</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="tipo" value="Captación y almacenamiento de agua"><span>Captación y almacenamiento de agua</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Gestión comunitaria del agua"><span>Gestión comunitaria del agua</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Defensa y cuidado comunitario del agua"><span>Defensa y cuidado comunitario del agua</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Saneamiento y tratamiento de agua"><span>Saneamiento y tratamiento de agua</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Reutilización de agua"><span>Reutilización de agua</span></label>
+</div>
+
+<div class="subtitulo-opciones">Territorio y ambiente</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="tipo" value="Restauración ecológica"><span>Restauración ecológica</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Conservación de ecosistemas"><span>Conservación de ecosistemas</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Reforestación"><span>Reforestación</span></label>
+<label class="opcion"><input type="checkbox" name="tipo" value="Cuidado de áreas verdes y espacios comunes"><span>Cuidado de áreas verdes y espacios comunes</span></label>
+</div>
+
+<div class="grupo-opciones" style="margin-top:12px">
+<label class="opcion"><input type="checkbox" name="tipo" value="Otra iniciativa"><span>Otra iniciativa</span></label>
+</div>
+</div>
+
+
+<div class="campo">
+<span class="pregunta">4. ¿Qué podemos encontrar?</span>
+<p class="ayuda">
+¿Qué ofrece, produce, promueve o realiza esta iniciativa? Puedes seleccionar varias opciones. Incluye productos, servicios, actividades, tecnologías, espacios de aprendizaje y acciones comunitarias.
+</p>
+
+<div class="subtitulo-opciones">Alimentos y productos</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="actividades" value="Venta de alimentos agroecológicos"><span>Venta de alimentos agroecológicos</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Frutas y verduras"><span>Frutas y verduras</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Productos transformados"><span>Productos transformados</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Alimentos preparados"><span>Alimentos preparados</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Plantas medicinales"><span>Plantas medicinales</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Productos apícolas"><span>Productos apícolas</span></label>
+</div>
+
+<div class="subtitulo-opciones">Plantas y semillas</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="actividades" value="Venta de plantas"><span>Venta de plantas</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Venta de semillas"><span>Venta de semillas</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Intercambio de semillas"><span>Intercambio de semillas</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Semillas nativas"><span>Semillas nativas</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Vivero de plantas"><span>Vivero de plantas</span></label>
+</div>
+
+<div class="subtitulo-opciones">Composta e insumos</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="actividades" value="Composta"><span>Composta</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Lombricomposta"><span>Lombricomposta</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Biofertilizantes"><span>Biofertilizantes</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Abonos orgánicos"><span>Abonos orgánicos</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Insumos para producción agroecológica"><span>Insumos para producción agroecológica</span></label>
+</div>
+
+<div class="subtitulo-opciones">Agua y saneamiento</div>
+<div class="grupo-opciones">
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Captación de agua de lluvia">
+<span><strong>Captación de agua de lluvia</strong><small>Sistemas para recolectar y aprovechar el agua de lluvia.</small></span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Almacenamiento de agua">
+<span>Almacenamiento de agua</span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Filtración y potabilización">
+<span><strong>Filtración y potabilización</strong><small>Sistemas para filtrar o mejorar la calidad del agua.</small></span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Tratamiento de aguas residuales">
+<span>Tratamiento de aguas residuales</span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Reutilización de aguas grises">
+<span><strong>Reutilización de aguas grises</strong><small>Aprovechamiento del agua de lavabos, regaderas u otros usos domésticos.</small></span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Baños secos">
+<span><strong>Baños secos</strong><small>Sanitarios que no utilizan agua para el arrastre de excretas.</small></span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Sistemas de saneamiento ecológico">
+<span>Sistemas de saneamiento ecológico</span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Talleres sobre cuidado del agua">
+<span>Talleres sobre cuidado del agua</span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Asesoría en gestión del agua">
+<span>Asesoría en gestión del agua</span>
+</label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Tecnologías y ecotecnias para el uso eficiente del agua">
+<span>Tecnologías y ecotecnias para el uso eficiente del agua</span>
+</label>
+</div>
+
+<div class="subtitulo-opciones">Formación y aprendizaje</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="actividades" value="Talleres"><span>Talleres</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Cursos y capacitación"><span>Cursos y capacitación</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Asesoría técnica"><span>Asesoría técnica</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Visitas guiadas"><span>Visitas guiadas</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Demostraciones"><span>Demostraciones</span></label>
+<label class="opcion">
+<input type="checkbox" name="actividades" value="Escuela de campo">
+<span><strong>Escuela de campo</strong><small>Aprendizaje colectivo basado en la experimentación y el intercambio de saberes.</small></span>
+</label>
+</div>
+
+<div class="subtitulo-opciones">Organización y participación</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="actividades" value="Actividades comunitarias"><span>Actividades comunitarias</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Voluntariado"><span>Voluntariado</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Jornadas de trabajo colectivo"><span>Jornadas de trabajo colectivo</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Redes de intercambio"><span>Redes de intercambio</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Encuentros y asambleas"><span>Encuentros y asambleas</span></label>
+</div>
+
+<div class="subtitulo-opciones">Cultura, consumo y territorio</div>
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="actividades" value="Actividades artísticas y culturales"><span>Actividades artísticas y culturales</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Cocina tradicional y gastronomía local"><span>Cocina tradicional y gastronomía local</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Venta directa"><span>Venta directa</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Canastas de productos"><span>Canastas de productos</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Trueque"><span>Trueque</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Consumo local"><span>Consumo local</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Reforestación y restauración"><span>Reforestación y restauración</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Conservación de biodiversidad"><span>Conservación de biodiversidad</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Defensa del territorio y del agua"><span>Defensa del territorio y del agua</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="¡Amistades!"><span>¡Amistades!</span></label>
+<label class="opcion"><input type="checkbox" name="actividades" value="Otro"><span>Otro</span></label>
+</div>
+</div>
+
+
+<div class="campo">
+<label for="busquedaMunicipio">5. ¿En qué municipio se ubica? *</label>
+<p class="ayuda">Escribe parte del nombre para encontrarlo y después selecciónalo en la lista.</p>
+<input id="busquedaMunicipio" type="text" placeholder="Buscar municipio...">
+<select id="municipio" required>
+<option value="">Cargando municipios...</option>
+</select>
+</div>
+
+
+<div class="campo">
+<span class="pregunta">6. Ubicación de la iniciativa *</span>
+<p class="ayuda">
+Haz clic en el mapa para colocar el punto donde se encuentra la iniciativa. Puedes arrastrar el marcador para ajustar su ubicación.
+</p>
+
+<label class="checkbox-label">
+<input type="checkbox" id="aproximada">
+<span>Prefiero no indicar la ubicación exacta. Mi iniciativa aparecerá en una ubicación aproximada en el Zócalo de la ciudad de Oaxaca.</span>
+</label>
 
 <div id="map"></div>
-
-<div class="pin-status" id="estadoPin">
-Sin ubicación seleccionada
+<div class="pin-status" id="estadoPin">Sin ubicación seleccionada.</div>
 </div>
 
-<!-- CONTACTO -->
-<label>7. Datos de contacto (opcional). Recuerda que estos datos aparecerán en el mapa público.</label>
-<textarea id="contacto" placeholder="WhatsApp, correo, página web o redes sociales"></textarea>
 
-<!-- CONSENTIMIENTO -->
-<div class="checkbox-label">
-  <input type="checkbox" id="consentimiento">
-  <span>8. Comprendo el Aviso de Privacidad y acepto que esta información sea publicada en el mapa de Enhuertando</span>
+<div class="campo">
+<span class="pregunta">7. ¿Quiénes encabezan la iniciativa?</span>
+<p class="ayuda">
+Queremos reconocer la diversidad de personas y colectivos que impulsan estas experiencias. Puedes seleccionar varias opciones.
+</p>
+
+<div class="grupo-opciones">
+<label class="opcion"><input type="checkbox" name="sectores" value="Mujeres"><span>Mujeres</span></label>
+<label class="opcion"><input type="checkbox" name="sectores" value="Personas jóvenes"><span>Personas jóvenes</span></label>
+<label class="opcion"><input type="checkbox" name="sectores" value="Niñeces"><span>Niñeces</span></label>
+<label class="opcion"><input type="checkbox" name="sectores" value="Personas indígenas"><span>Personas indígenas</span></label>
+<label class="opcion"><input type="checkbox" name="sectores" value="Personas de la comunidad LGBTI+"><span>Personas de la comunidad LGBTI+</span></label>
+<label class="opcion"><input type="checkbox" name="sectores" value="No aplica" id="noAplica"><span>No aplica / Prefiero no especificar</span></label>
+</div>
 </div>
 
-<button onclick="enviar()">Enviar</button>
 
+<div class="campo">
+<label for="contacto">8. Datos de contacto (opcional)</label>
+<p class="ayuda">
+Estos datos aparecerán públicamente en el mapa. Comparte únicamente información que quieras hacer pública.
+</p>
+<textarea id="contacto" maxlength="500"
+placeholder="WhatsApp, correo, página web o redes sociales"></textarea>
 </div>
+
+
+<div class="campo">
+<label class="checkbox-label">
+<input type="checkbox" id="consentimiento" required>
+<span>9. He leído el Aviso de Privacidad y acepto que la información de esta iniciativa sea publicada en el mapa de Enhuertando. *</span>
+</label>
+</div>
+
+
+<div class="campo">
+<p class="pregunta">Verificación antispam *</p>
+<p class="ayuda">Completa la verificación para poder enviar el registro.</p>
+<div id="turnstile"
+class="cf-turnstile"
+data-sitekey="0x4AAAAAAHINhiUgUN0baGw6"
+data-callback="turnstileExito"
+data-expired-callback="turnstileExpirado"
+data-error-callback="turnstileError">
+</div>
+</div>
+
+
+<button type="submit" id="botonEnviar">Enviar iniciativa</button>
+
+<div id="mensaje" role="status" aria-live="polite"></div>
+
+</form>
+</main>
+
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
-  
-// ============ MUNICIPIOS ============
+/*
+ * IMPORTANTE:
+ * Después de crear la nueva implementación de Apps Script,
+ * reemplazaremos esta dirección por la URL nueva que termina en /exec.
+ */
+const API_URL = "PEGA_AQUI_LA_URL_DE_LA_NUEVA_IMPLEMENTACION";
+
+
+/* MUNICIPIOS */
+
 let municipios = [];
-const sel = document.getElementById("municipio");
+
+const selectorMunicipio = document.getElementById("municipio");
 
 function renderMunicipios(lista) {
-  sel.innerHTML = "";
+  selectorMunicipio.innerHTML = "";
+
+  const inicial = document.createElement("option");
+  inicial.value = "";
+  inicial.textContent = "Selecciona un municipio";
+  selectorMunicipio.appendChild(inicial);
 
   lista.forEach(municipio => {
     const opcion = document.createElement("option");
     opcion.value = municipio;
     opcion.textContent = municipio;
-    sel.appendChild(opcion);
+    selectorMunicipio.appendChild(opcion);
   });
 }
 
-// Cargar municipios desde el JSON
-fetch("https://raw.githubusercontent.com/enhuertando/enhuertando.github.io/main/municipios_oaxaca.json")
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("No se pudo cargar el archivo de municipios.");
-    }
-    return response.json();
+fetch("https://enhuertando.github.io/municipios_oaxaca.json")
+  .then(respuesta => {
+    if (!respuesta.ok) throw new Error("No se pudo cargar la lista.");
+    return respuesta.json();
   })
-  .then(data => {
-    municipios = data;
+  .then(datos => {
+    municipios = datos;
     renderMunicipios(municipios);
   })
   .catch(error => {
-    console.error("Error al cargar municipios:", error);
-    alert("Error al cargar la lista de municipios.");
+    console.error(error);
+    selectorMunicipio.innerHTML =
+      '<option value="">No se pudo cargar la lista</option>';
+    mostrarMensaje("No fue posible cargar los municipios. Intenta recargar la página.", "error");
   });
 
-// ============ BUSCADOR DE MUNICIPIOS ============
-document.getElementById("busquedaMunicipio").addEventListener("input", function () {
-  const texto = this.value.trim().toLowerCase();
+document.getElementById("busquedaMunicipio")
+  .addEventListener("input", function() {
+    const texto = this.value.trim().toLowerCase();
 
-  if (texto === "") {
-    renderMunicipios(municipios);
-    return;
-  }
+    const filtrados = municipios.filter(municipio =>
+      municipio.toLowerCase().includes(texto)
+    );
 
-  const filtrados = municipios.filter(municipio =>
-    municipio.toLowerCase().includes(texto)
-  );
+    renderMunicipios(filtrados);
+  });
 
-  renderMunicipios(filtrados);
-});
 
-// ============ MAPA ============
+/* MAPA */
 
 const ZOCALO = [17.061247, -96.722089];
 
-const map = L.map("map").setView([17.07, -96.72], 8);
+const mapa = L.map("map").setView([17.07, -96.72], 8);
 
 L.tileLayer(
   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  {
-    attribution: "© OpenStreetMap contributors"
-  }
-).addTo(map);
+  { attribution: "© OpenStreetMap contributors" }
+).addTo(mapa);
 
-setTimeout(() => map.invalidateSize(), 300);
+setTimeout(() => mapa.invalidateSize(), 400);
 
-let marker = null;
-let modoAprox = false;
+let marcador = null;
+let modoAproximado = false;
 
-// Clic para ubicación exacta
-map.on("click", function (e) {
-  if (modoAprox) return;
+function actualizarEstado(texto) {
+  document.getElementById("estadoPin").textContent = texto;
+}
 
-  if (marker) {
-    map.removeLayer(marker);
-  }
+function colocarMarcador(latlng, arrastrable) {
+  if (marcador) mapa.removeLayer(marcador);
 
-  marker = L.marker(e.latlng, {
-    draggable: true
-  }).addTo(map);
+  marcador = L.marker(latlng, {
+    draggable: arrastrable
+  }).addTo(mapa);
 
-  document.getElementById("estadoPin").textContent =
-    "Ubicación exacta seleccionada.";
-});
-
-// Casilla de ubicación aproximada
-document.getElementById("aproximada").addEventListener("change", function () {
-  modoAprox = this.checked;
-
-  if (marker) {
-    map.removeLayer(marker);
-    marker = null;
-  }
-
-  if (modoAprox) {
-    marker = L.marker(ZOCALO).addTo(map);
-    map.setView(ZOCALO, 15);
-    document.getElementById("estadoPin").textContent =
-      "Se utilizará una ubicación aproximada en el Zócalo de la ciudad de Oaxaca.";
-  } else {
-    document.getElementById("estadoPin").textContent =
-      "Sin ubicación seleccionada.";
-  }
-});
-
-// ============ ENVÍO ============
-async function enviar() {
-
-  // Validación de consentimiento
-  if (!document.getElementById("consentimiento").checked) {
-    alert("Debes aceptar la publicación de la información.");
-    return;
-  }
-
-  // Validación de nombre
-  if (!document.getElementById("nombre").value.trim()) {
-    alert("Ingresa el nombre de la iniciativa.");
-    return;
-  }
-
-  // Validación de municipio
-  if (!sel.value) {
-    alert("Selecciona un municipio.");
-    return;
-  }
-
-  // Debe haber ubicación exacta o aproximada
-  if (!modoAprox && !marker) {
-    alert("Selecciona una ubicación en el mapa o marca 'Prefiero no indicar ubicación exacta'.");
-    return;
-  }
-
-  // CREAR EL OBJETO PAYLOAD (DATOS A ENVIAR)
-  const payload = {
-    nombre: document.getElementById("nombre").value.trim(),
-    descripcion: document.getElementById("descripcion").value.trim(),
-    municipio: sel.value,
-    tipo_iniciativa: [
-      ...document.getElementById("tipo").selectedOptions
-    ].map(o => o.value),
-    ofrece: [
-      ...document.getElementById("ofrece").selectedOptions
-    ].map(o => o.value),
-    latitud: marker ? marker.getLatLng().lat : "",
-    longitud: marker ? marker.getLatLng().lng : "",
-    contacto_publico:
-      document.getElementById("contacto").value.trim() ||
-      "Sin datos de contacto disponibles",
-    consentimiento: true,
-    ubicacion_aproximada: modoAprox
-  };
-
-  try {
-    const respuesta = await fetch(
-      "https://script.google.com/macros/s/AKfycbyJ0r6Mj0gm-5SO8IEeCYKmlcQwuTWx46A9AbLRRmTUcAks-viwhywcgRmrhKETNG7-/exec",
-      {
-        method: "POST",
-        body: JSON.stringify(payload)
-      }
-    );
-
-    const resultado = await respuesta.json();
-
-    if (resultado.ok) {
-      alert("¡Registro enviado correctamente! 🌱");
-      
-      // Limpiar formulario
-      document.getElementById("nombre").value = "";
-      document.getElementById("descripcion").value = "";
-      document.getElementById("contacto").value = "";
-      document.getElementById("tipo").value = "";
-      document.getElementById("ofrece").value = "";
-      document.getElementById("busquedaMunicipio").value = "";
-      document.getElementById("municipio").value = "";
-      document.getElementById("consentimiento").checked = false;
-      document.getElementById("aproximada").checked = false;
-      
-      if (marker) {
-        map.removeLayer(marker);
-        marker = null;
-      }
-      
-      modoAprox = false;
-      document.getElementById("estadoPin").textContent = "Sin ubicación seleccionada";
-    } else {
-      throw new Error(resultado.error || "Error desconocido");
-    }
-
-  } catch (error) {
-    console.error("Error:", error);
-    alert("No fue posible enviar el formulario: " + error.message);
+  if (arrastrable) {
+    marcador.on("dragend", () => {
+      actualizarEstado("Ubicación seleccionada. Puedes ajustar el marcador.");
+    });
   }
 }
 
+mapa.on("click", function(evento) {
+  if (modoAproximado) return;
+
+  colocarMarcador(evento.latlng, true);
+  actualizarEstado("Ubicación seleccionada. Puedes ajustar el marcador.");
+});
+
+document.getElementById("aproximada")
+  .addEventListener("change", function() {
+    modoAproximado = this.checked;
+
+    if (modoAproximado) {
+      colocarMarcador(ZOCALO, false);
+      mapa.setView(ZOCALO, 15);
+      actualizarEstado("Se utilizará una ubicación aproximada en el Zócalo de Oaxaca.");
+    } else {
+      if (marcador) mapa.removeLayer(marcador);
+      marcador = null;
+      actualizarEstado("Sin ubicación seleccionada.");
+    }
+  });
+
+
+/* SELECCIONES MÚLTIPLES */
+
+function obtenerSeleccionados(nombre) {
+  return Array.from(
+    document.querySelectorAll('input[name="' + nombre + '"]:checked')
+  ).map(elemento => elemento.value);
+}
+
+document.getElementById("noAplica")
+  .addEventListener("change", function() {
+    if (this.checked) {
+      document.querySelectorAll('input[name="sectores"]')
+        .forEach(casilla => {
+          if (casilla !== this) casilla.checked = false;
+        });
+    }
+  });
+
+document.querySelectorAll('input[name="sectores"]')
+  .forEach(casilla => {
+    if (casilla.id !== "noAplica") {
+      casilla.addEventListener("change", function() {
+        if (this.checked) {
+          document.getElementById("noAplica").checked = false;
+        }
+      });
+    }
+  });
+
+
+/* TURNSTILE */
+
+let tokenTurnstile = "";
+
+function turnstileExito(token) {
+  tokenTurnstile = token;
+}
+
+function turnstileExpirado() {
+  tokenTurnstile = "";
+}
+
+function turnstileError() {
+  tokenTurnstile = "";
+  mostrarMensaje("No se pudo completar la verificación antispam. Recarga la página e inténtalo de nuevo.", "error");
+}
+
+
+/* MENSAJES */
+
+function mostrarMensaje(texto, tipo) {
+  const elemento = document.getElementById("mensaje");
+  elemento.textContent = texto;
+  elemento.className = tipo;
+}
+
+
+/* LIMPIAR FORMULARIO */
+
+function limpiarFormulario() {
+  document.getElementById("formulario").reset();
+
+  if (marcador) mapa.removeLayer(marcador);
+
+  marcador = null;
+  modoAproximado = false;
+  tokenTurnstile = "";
+
+  actualizarEstado("Sin ubicación seleccionada.");
+
+  if (window.turnstile) {
+    window.turnstile.reset();
+  }
+
+  renderMunicipios(municipios);
+}
+
+
+/* ENVIAR REGISTRO */
+
+document.getElementById("formulario")
+  .addEventListener("submit", async function(evento) {
+
+    evento.preventDefault();
+
+    const boton = document.getElementById("botonEnviar");
+
+    if (API_URL.indexOf("PEGA_AQUI") !== -1) {
+      mostrarMensaje("Todavía falta configurar la dirección de conexión. No se envió el registro.", "error");
+      return;
+    }
+
+    if (!document.getElementById("nombre").value.trim()) {
+      mostrarMensaje("Escribe el nombre de la iniciativa.", "error");
+      return;
+    }
+
+    const tipos = obtenerSeleccionados("tipo");
+
+    if (tipos.length === 0) {
+      mostrarMensaje("Selecciona al menos un tipo de iniciativa.", "error");
+      return;
+    }
+
+    if (!selectorMunicipio.value) {
+      mostrarMensaje("Selecciona un municipio.", "error");
+      return;
+    }
+
+    if (!marcador) {
+      mostrarMensaje("Selecciona una ubicación en el mapa o marca la opción de ubicación aproximada.", "error");
+      return;
+    }
+
+    if (!document.getElementById("consentimiento").checked) {
+      mostrarMensaje("Es necesario aceptar el Aviso de Privacidad.", "error");
+      return;
+    }
+
+    if (!tokenTurnstile) {
+      mostrarMensaje("Completa la verificación antispam.", "error");
+      return;
+    }
+
+    const ubicacion = marcador.getLatLng();
+
+    const datos = {
+      nombre: document.getElementById("nombre").value.trim(),
+      breve_descripcion: document.getElementById("descripcion").value.trim(),
+      tipo_iniciativa: tipos,
+      actividades_servicios: obtenerSeleccionados("actividades"),
+      sectores_que_encabezan: obtenerSeleccionados("sectores"),
+      municipio: selectorMunicipio.value,
+      latitud: ubicacion.lat,
+      longitud: ubicacion.lng,
+      contacto_publico: document.getElementById("contacto").value.trim(),
+      consentimiento: true,
+      ubicacion_aproximada: modoAproximado
+    };
+
+    const parametros = new URLSearchParams();
+    parametros.append("data", JSON.stringify(datos));
+    parametros.append("turnstileToken", tokenTurnstile);
+
+    boton.disabled = true;
+    boton.textContent = "Enviando...";
+    mostrarMensaje("Enviando tu registro. Por favor espera...", "exito");
+
+    try {
+      await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: parametros
+      });
+
+      mostrarMensaje(
+        "La solicitud se envió. Por la forma de conexión con Google Apps Script no podemos confirmar aquí que se haya guardado. En unos minutos podrás comprobarlo en el mapa. ¡Gracias por sumar tu iniciativa!",
+        "exito"
+      );
+
+      limpiarFormulario();
+
+    } catch (error) {
+      console.error(error);
+      mostrarMensaje(
+        "No fue posible enviar la solicitud. Revisa tu conexión e inténtalo nuevamente.",
+        "error"
+      );
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Enviar iniciativa";
+    }
+  });
+
 </script>
-<script src="header.js"></script>  
+
+<script src="header.js"></script>
+
 </body>
 </html>
