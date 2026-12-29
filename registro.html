@@ -639,10 +639,13 @@ function colocarMarcador(latlng, arrastrable) {
 }
 
 mapa.on("click", function(evento) {
-  if (modoAproximado) return;
-
   colocarMarcador(evento.latlng, true);
-  actualizarEstado("Ubicación seleccionada. Puedes ajustar el marcador.");
+
+  if (modoAproximado) {
+    actualizarEstado("Ubicación aproximada seleccionada. Comprueba que esté dentro del municipio y que no señale la dirección exacta.");
+  } else {
+    actualizarEstado("Ubicación seleccionada. Puedes ajustar el marcador.");
+  }
 });
 
 document.getElementById("aproximada")
