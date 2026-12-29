@@ -467,21 +467,39 @@ placeholder="Describe brevemente la iniciativa..."></textarea>
 Escribe parte del nombre y selecciona el municipio correspondiente en las sugerencias.
 </p>
 
-<input
-  id="municipio"
-  type="text"
-  list="listaMunicipios"
-  placeholder="Escribe para buscar un municipio..."
-  autocomplete="off"
-  required
->
+<div class="buscador-municipios" style="position: relative;">
+  <input
+    id="municipio"
+    type="text"
+    placeholder="Escribe el nombre de tu municipio..."
+    autocomplete="off"
+    required
+    aria-autocomplete="list"
+    aria-controls="sugerenciasMunicipios"
+  >
 
-<datalist id="listaMunicipios"></datalist>
-
-<div id="estadoMunicipios" aria-live="polite">
-Cargando municipios...
+  <div
+    id="sugerenciasMunicipios"
+    role="listbox"
+    style="
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      max-height: 220px;
+      overflow-y: auto;
+      background: white;
+      border: 1px solid #A9A18E;
+      border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    "
+  ></div>
 </div>
 
+<div id="estadoMunicipios" aria-live="polite">
+  Escribe al menos dos letras para buscar tu municipio.
 </div>
 
 <!-- 6. UBICACIÓN -->
@@ -608,45 +626,95 @@ function mostrarMensaje(texto, tipo) {
 let municipios = [];
 
 const campoMunicipio = document.getElementById("municipio");
-const listaMunicipios = document.getElementById("listaMunicipios");
+const sugerenciasMunicipios = document.getElementById("sugerenciasMunicipios");
 const estadoMunicipios = document.getElementById("estadoMunicipios");
 
+// Normaliza el texto para ignorar acentos y mayúsculas/minúsculas.
 function normalizarMunicipio(texto) {
   return texto
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .trim()
-    .toUpperCase();
+    .toLocaleLowerCase("es");
 }
 
+// Busca y muestra las coincidencias debajo del campo.
 function mostrarSugerenciasMunicipios(texto = "") {
-
   const busqueda = normalizarMunicipio(texto);
+
+  sugerenciasMunicipios.innerHTML = "";
+  sugerenciasMunicipios.style.display = "none";
+
+  if (busqueda.length < 2) {
+    estadoMunicipios.textContent =
+      "Escribe al menos dos letras para buscar tu municipio.";
+    return;
+  }
 
   const coincidencias = municipios.filter(municipio =>
     normalizarMunicipio(municipio).includes(busqueda)
   );
 
-  listaMunicipios.innerHTML = "";
+  if (coincidencias.length === 0) {
+    estadoMunicipios.textContent =
+      "No encontramos coincidencias. Revisa el nombre o intenta escribirlo de otra manera.";
+    return;
+  }
 
   coincidencias.forEach(municipio => {
-    const opcion = document.createElement("option");
-    opcion.value = municipio;
-    listaMunicipios.appendChild(opcion);
+    const opcion = document.createElement("button");
+
+    opcion.type = "button";
+    opcion.textContent = municipio;
+    opcion.setAttribute("role", "option");
+
+    opcion.style.display = "block";
+    opcion.style.width = "100%";
+    opcion.style.padding = "10px 12px";
+    opcion.style.border = "none";
+    opcion.style.borderBottom = "1px solid #eee";
+    opcion.style.background = "white";
+    opcion.style.color = "#292B25";
+    opcion.style.textAlign = "left";
+    opcion.style.fontSize = "16px";
+    opcion.style.cursor = "pointer";
+
+    opcion.addEventListener("mouseenter", function() {
+      opcion.style.background = "#F0EBDD";
+    });
+
+    opcion.addEventListener("mouseleave", function() {
+      opcion.style.background = "white";
+    });
+
+    opcion.addEventListener("click", function() {
+      seleccionarMunicipio(municipio);
+    });
+
+    sugerenciasMunicipios.appendChild(opcion);
   });
 
-  if (municipios.length === 0) {
-    estadoMunicipios.textContent = "La lista de municipios todavía no está disponible.";
-  } else if (coincidencias.length === 0) {
-    estadoMunicipios.textContent = "No encontramos coincidencias. Revisa el nombre.";
-  } else {
-    estadoMunicipios.textContent =
-      coincidencias.length + " municipio(s) disponible(s). Selecciona una sugerencia.";
-  }
+  sugerenciasMunicipios.style.display = "block";
+
+  estadoMunicipios.textContent =
+    coincidencias.length === 1
+      ? "Encontramos un municipio. Selecciónalo en la lista."
+      : "Encontramos " + coincidencias.length +
+        " municipios. Selecciona uno de la lista.";
 }
 
-function obtenerMunicipioValido() {
+// Guarda el nombre oficial del municipio seleccionado.
+function seleccionarMunicipio(municipio) {
+  campoMunicipio.value = municipio;
+  sugerenciasMunicipios.style.display = "none";
+  sugerenciasMunicipios.innerHTML = "";
 
+  estadoMunicipios.textContent =
+    "Municipio seleccionado: " + municipio;
+}
+
+// Comprueba que el texto corresponda a un municipio de la lista.
+function obtenerMunicipioValido() {
   const valor = normalizarMunicipio(campoMunicipio.value);
 
   return municipios.find(municipio =>
@@ -654,35 +722,39 @@ function obtenerMunicipioValido() {
   ) || "";
 }
 
-campoMunicipio.addEventListener("focus", function() {
-  mostrarSugerenciasMunicipios(this.value);
-});
-
+// Actualiza las sugerencias conforme se escribe.
 campoMunicipio.addEventListener("input", function() {
   mostrarSugerenciasMunicipios(this.value);
 });
 
-campoMunicipio.addEventListener("change", function() {
-
-  const municipio = obtenerMunicipioValido();
-
-  if (municipio) {
-    campoMunicipio.value = municipio;
-    estadoMunicipios.textContent = "Municipio seleccionado: " + municipio;
+// Si la persona vuelve al campo, muestra nuevamente las coincidencias.
+campoMunicipio.addEventListener("focus", function() {
+  if (this.value.length >= 2) {
+    mostrarSugerenciasMunicipios(this.value);
   }
 });
 
+// Oculta las sugerencias cuando se hace clic fuera del campo.
+document.addEventListener("click", function(event) {
+  if (
+    !campoMunicipio.contains(event.target) &&
+    !sugerenciasMunicipios.contains(event.target)
+  ) {
+    sugerenciasMunicipios.style.display = "none";
+  }
+});
+
+// Carga el catálogo de municipios de Oaxaca.
 fetch("https://enhuertando.github.io/municipios_oaxaca.json")
   .then(respuesta => {
     if (!respuesta.ok) {
-      throw new Error("No se pudo cargar el archivo de municipios.");
+      throw new Error("No se pudo cargar la lista de municipios.");
     }
     return respuesta.json();
   })
   .then(datos => {
-
     if (!Array.isArray(datos)) {
-      throw new Error("El archivo de municipios no contiene una lista válida.");
+      throw new Error("El archivo de municipios no tiene el formato esperado.");
     }
 
     municipios = datos
@@ -694,24 +766,14 @@ fetch("https://enhuertando.github.io/municipios_oaxaca.json")
       throw new Error("La lista de municipios está vacía.");
     }
 
-    mostrarSugerenciasMunicipios("");
-
     estadoMunicipios.textContent =
-      "Lista disponible. Escribe para buscar y selecciona tu municipio.";
-
+      "Lista disponible. Escribe al menos dos letras para buscar tu municipio.";
   })
   .catch(error => {
-
     console.error("Error al cargar municipios:", error);
 
     estadoMunicipios.textContent =
-      "No se pudo cargar la lista de municipios. Recarga la página.";
-
-    mostrarMensaje(
-      "No fue posible cargar los municipios. Intenta recargar la página.",
-      "error"
-    );
-
+      "No fue posible cargar la lista de municipios. Intenta recargar la página.";
   });
 
 
