@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,401 +7,509 @@
 
 <title>Mapa Enhuertando</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="header.css">
 
 <style>
-
-
-/* ==========================================
-   MAPA ENHUERTANDO
-   Diseño adaptable a computadora y celular
-   ========================================== */
-
-html,
-body {
-    margin: 0;
-    min-height: 100%;
-    font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif;
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif;
 }
 
-/* INTRODUCCIÓN DEL MAPA */
-
 .map-intro {
-    padding: 24px 32px;
-    background: #465B42;
-    color: #F0EBDD;
+  padding: 24px 32px;
+  background: #465B42;
+  color: #F0EBDD;
 }
 
 .map-intro h2 {
-    font-family: 'Archivo Black', sans-serif;
-    margin-top: 0;
+  font-family: 'Archivo Black', sans-serif;
+  margin-top: 0;
 }
 
 .map-intro p {
-    line-height: 1.6;
-    max-width: 900px;
+  line-height: 1.6;
+  max-width: 900px;
 }
 
 .map-intro a {
-    color: #F0EBDD;
-    font-weight: 700;
+  color: #F0EBDD;
+  font-weight: 700;
 }
-
-/* CONTENEDOR PRINCIPAL */
 
 #contenedor {
-    display: flex;
-    width: 100%;
-    height: calc(100vh - 250px);
-    min-height: 550px;
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 250px);
+  min-height: 550px;
 }
 
-/* PANEL DE FILTROS Y LISTADO */
-
 #panel {
-    width: 320px;
-    flex-shrink: 0;
-    overflow-y: auto;
-    border-right: 1px solid #ddd;
-    padding: 20px;
-    box-sizing: border-box;
-    background: #F0EBDD;
+  width: 320px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #F0EBDD;
 }
 
 #panel h3 {
-    font-family: 'Archivo Black', sans-serif;
-    color: #292B25;
+  font-family: 'Archivo Black', sans-serif;
+  color: #292B25;
 }
 
 #panel label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
 }
 
-select {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 16px;
-    box-sizing: border-box;
-    font: inherit;
+#panel select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+  font: inherit;
 }
 
 .iniciativa {
-    cursor: pointer;
-    padding: 12px 8px;
-    border-bottom: 1px solid #A9A18E;
-    line-height: 1.4;
+  cursor: pointer;
+  padding: 12px 8px;
+  border-bottom: 1px solid #A9A18E;
+  line-height: 1.4;
 }
 
 .iniciativa:hover {
-    background: #e4e8dc;
+  background: #e4e8dc;
 }
-
-/* MAPA */
 
 #map {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
 }
 
-/* ==========================================
-   CELULARES Y TABLETAS
-   ========================================== */
+#estadoMapa {
+  color: #55584e;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.popup-titulo {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.popup-seccion {
+  margin-top: 8px;
+  line-height: 1.4;
+}
 
 @media (max-width: 768px) {
+  .map-intro {
+    padding: 22px 20px;
+  }
 
-    .map-intro {
-        padding: 22px 20px;
-    }
+  #contenedor {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
 
-    #contenedor {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        min-height: 0;
-    }
+  #panel {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 2px solid #A9A18E;
+    padding: 20px;
+  }
 
-    #panel {
-        width: 100%;
-        max-height: none;
-        overflow: visible;
-        border-right: none;
-        border-bottom: 2px solid #A9A18E;
-        padding: 20px;
-    }
+  #lista {
+    max-height: 220px;
+    overflow-y: auto;
+  }
 
-    /* La lista tiene su propio desplazamiento */
-    #lista {
-        max-height: 220px;
-        overflow-y: auto;
-    }
-
-    #map {
-        width: 100%;
-        height: 65vh;
-        min-height: 420px;
-        flex: none;
-    }
-
+  #map {
+    width: 100%;
+    height: 65vh;
+    min-height: 420px;
+    flex: none;
+  }
 }
-
-/* CELULARES PEQUEÑOS */
 
 @media (max-width: 480px) {
+  .map-intro {
+    padding: 18px 16px;
+  }
 
-    .map-intro {
-        padding: 18px 16px;
-    }
+  #panel {
+    padding: 16px;
+  }
 
-    #panel {
-        padding: 16px;
-    }
-
-    #map {
-        height: 65vh;
-        min-height: 380px;
-    }
-
+  #map {
+    height: 65vh;
+    min-height: 380px;
+  }
 }
-
 </style>
-<link rel="stylesheet" href="header.css">
 </head>
 
 <body>
+
 <div id="site-header"></div>
+
 <section class="map-intro">
+  <h2>Mapa de iniciativas agroecológicas</h2>
 
-<h2>Mapa de iniciativas agroecológicas</h2>
+  <p>
+    ¡Bienvenida, bienvenido, bienvenide!
+    En este mapa encontrarás diversas iniciativas agroecológicas,
+    comunitarias y de cuidado del territorio ubicadas en Oaxaca
+    y sus alrededores.
+  </p>
 
-<p>
-¡Bienvenida, bienvenido, bienvenide! <br>
-En este mapa encontrarás diversas iniciativas agroecológicas ubicadas en la ciudad de Oaxaca y sus alrededores.
+  <p>
+    Si deseas agregar una iniciativa, puedes registrarla
+    <a href="https://enhuertando.github.io/registro.html">dando clic aquí</a>.
+  </p>
 
-Si deseas agregar una iniciativa, puedes registrarla dando
-<a href="https://enhuertando.github.io/registro" target="_self">clic aquí</a>.
-
-Para cualquier duda, contáctanos en enhuertando@gmail.com
-</p>
-
+  <p>
+    Para cualquier duda, contáctanos en
+    <a href="mailto:enhuertando@gmail.com">enhuertando@gmail.com</a>.
+  </p>
 </section>
 
 <div id="contenedor">
 
-<div id="panel">
+  <div id="panel">
 
-<h3>Filtros</h3>
+    <h3>Filtros</h3>
 
-<label>Municipio</label>
+    <label for="filtroMunicipio">Municipio</label>
+    <select id="filtroMunicipio">
+      <option value="">Todos</option>
+    </select>
 
-<select id="filtroMunicipio">
-<option value="">Todos</option>
-</select>
+    <label for="filtroTipo">Tipo de iniciativa</label>
+    <select id="filtroTipo">
+      <option value="">Todos</option>
+    </select>
 
-<label>Tipo de iniciativa</label>
+    <label for="filtroOfrece">¿Qué podemos encontrar?</label>
+    <select id="filtroOfrece">
+      <option value="">Todos</option>
+    </select>
 
-<select id="filtroTipo">
-<option value="">Todos</option>
-</select>
+    <hr>
 
-<label>¿Qué podemos encontrar?</label>
+    <h3>Iniciativas registradas</h3>
+    <p id="estadoMapa">Cargando iniciativas...</p>
+    <div id="lista"></div>
 
-<select id="filtroOfrece">
-<option value="">Todos</option>
-</select>
+  </div>
 
-<hr>
-
-<h3>Iniciativas registradas</h3>
-
-<div id="lista"></div>
-
-</div>
-
-<div id="map"></div>
+  <div id="map"></div>
 
 </div>
+
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
 
-const API="https://script.google.com/macros/s/AKfycbw8SQny-cmewKlxyiGb5E5LQTlxsQ8P5YSmKn_G9h8fvE121EmSeYCbmJkfMV1Djb-F/exec";
+/*
+ * Después de crear la nueva implementación de Apps Script,
+ * coloca aquí la dirección que termina en /exec.
+ */
+const API_URL = "PEGA_AQUI_LA_URL_DE_LA_NUEVA_IMPLEMENTACION";
 
-const mapa=L.map("map").setView([17.07,-96.72],8);
-   // Ajustar el mapa al tamaño real de su contenedor
-setTimeout(function() {
-    mapa.invalidateSize();
-}, 300);
 
-// Reajustar cuando cambia el tamaño de pantalla
-window.addEventListener("resize", function() {
-    mapa.invalidateSize();
-});
+/* INICIALIZAR MAPA */
+
+const mapa = L.map("map").setView([17.07, -96.72], 8);
 
 L.tileLayer(
-"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-{
-attribution:"© OpenStreetMap"
-}
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    attribution: "© OpenStreetMap contributors"
+  }
 ).addTo(mapa);
 
-let registros=[];
-let markers=[];
+setTimeout(() => mapa.invalidateSize(), 400);
 
-fetch(API)
-.then(r=>r.json())
-.then(datos=>{
-
-    registros=datos;
-
-    llenarFiltros();
-
-    pintar();
-
+window.addEventListener("resize", () => {
+  mapa.invalidateSize();
 });
 
 
-function llenarFiltros(){
+/* ELEMENTOS Y DATOS */
 
-    // Cargar municipios desde el archivo JSON
-    fetch("https://enhuertando.github.io/municipios_oaxaca.json")
-        .then(response => response.json())
-        .then(municipios => {
-            filtroMunicipio.innerHTML = '<option value="">Todos</option>';
+const filtroMunicipio = document.getElementById("filtroMunicipio");
+const filtroTipo = document.getElementById("filtroTipo");
+const filtroOfrece = document.getElementById("filtroOfrece");
+const lista = document.getElementById("lista");
+const estadoMapa = document.getElementById("estadoMapa");
 
-            municipios.forEach(municipio => {
-                filtroMunicipio.innerHTML +=
-                    `<option value="${municipio}">${municipio}</option>`;
-            });
-        })
-        .catch(error => {
-            console.error("Error cargando municipios:", error);
-        });
+let registros = [];
+let markers = [];
 
 
-    // OPCIONES DE TIPO DE INICIATIVA
-    const tipos = [
-        "Huerto familiar",
-        "Huerto comunitario",
-        "Huerto escolar",
-        "Huerto comercial",
-        "Mercado o tianguis",
-        "Tienda",
-        "Organización civil",
-        "Colectiva o colectivo",
-        "Cooperativa",
-        "Banco o intercambio de semillas",
-        "Proyecto educativo o conversatorios",
-        "Cocina o restaurante",
-        "Espacio demostrativo",
-        "Otro"
-    ];
+/* CONVERTIR TEXTO EN LISTAS */
 
-    filtroTipo.innerHTML = '<option value="">Todos</option>';
+function convertirLista(valor) {
+  if (Array.isArray(valor)) return valor;
 
-    tipos.forEach(tipo => {
-        filtroTipo.innerHTML +=
-            `<option value="${tipo}">${tipo}</option>`;
-    });
+  if (!valor) return [];
 
-
-    // OPCIONES DE QUÉ PODEMOS ENCONTRAR
-    const ofrece = [
-        "Talleres",
-        "Capacitación",
-        "Trueque o intercambio",
-        "Venta de alimentos",
-        "Venta de plantas",
-        "Venta de semillas",
-        "Intercambio de semillas",
-        "Composta o lombricomposta",
-        "Insumos para siembra",
-        "Asesoría técnica",
-        "Voluntariado",
-        "Actividades comunitarias",
-        "Actividades artísticas",
-        "Consumo local",
-        "Productos listos para consumir"
-    ];
-
-    filtroOfrece.innerHTML = '<option value="">Todos</option>';
-
-    ofrece.forEach(opcion => {
-        filtroOfrece.innerHTML +=
-            `<option value="${opcion}">${opcion}</option>`;
-    });
-
+  return String(valor)
+    .split(",")
+    .map(item => item.trim())
+    .filter(Boolean);
 }
 
 
-function pintar(){
+/* AGREGAR OPCIONES A LOS FILTROS */
 
-    markers.forEach(m=>mapa.removeLayer(m));
+function llenarFiltro(selector, valores) {
+  selector.innerHTML = "";
 
-    markers=[];
+  const todos = document.createElement("option");
+  todos.value = "";
+  todos.textContent = "Todos";
+  selector.appendChild(todos);
 
-    lista.innerHTML="";
+  valores.sort((a, b) => a.localeCompare(b, "es"));
 
-    const mun=filtroMunicipio.value;
-
-    const tipo=filtroTipo.value;
-
-    const of=filtroOfrece.value;
-
-    registros.forEach(reg=>{
-
-        if(mun && reg.municipio!==mun) return;
-
-        if(tipo && !reg.tipo_iniciativa.includes(tipo)) return;
-
-        if(of && !reg.ofrece.includes(of)) return;
-
-        const mk=L.marker([reg.latitud,reg.longitud]).addTo(mapa);
-
-        mk.bindPopup(
-
-            "<b>"+reg.nombre+"</b><br><br>"+
-
-            "<b>Descripción:</b><br>"+(reg.descripcion||"")+"<br><br>"+
-
-            "<b>Tipo:</b><br>"+reg.tipo_iniciativa.join(", ")+"<br><br>"+
-
-            "<b>¿Qué podemos encontrar?</b><br>"+reg.ofrece.join(", ")+"<br><br>"+
-
-            "<b>Contacto:</b><br>"+(reg.contacto_publico||"")
-
-        );
-
-        markers.push(mk);
-
-        const div=document.createElement("div");
-
-        div.className="iniciativa";
-
-        div.textContent=reg.nombre;
-
-        div.onclick=function(){
-
-            mapa.setView([reg.latitud,reg.longitud],15);
-
-            mk.openPopup();
-
-        };
-
-        lista.appendChild(div);
-
-    });
-
+  valores.forEach(valor => {
+    const opcion = document.createElement("option");
+    opcion.value = valor;
+    opcion.textContent = valor;
+    selector.appendChild(opcion);
+  });
 }
 
-filtroMunicipio.onchange=pintar;
-filtroTipo.onchange=pintar;
-filtroOfrece.onchange=pintar;
+
+function llenarFiltros() {
+  const municipios = [...new Set(
+    registros.map(reg => reg.municipio).filter(Boolean)
+  )];
+
+  const tipos = [...new Set(
+    registros.flatMap(reg => convertirLista(reg.tipo_iniciativa))
+  )];
+
+  const actividades = [...new Set(
+    registros.flatMap(reg => convertirLista(reg.actividades_servicios))
+  )];
+
+  llenarFiltro(filtroMunicipio, municipios);
+  llenarFiltro(filtroTipo, tipos);
+  llenarFiltro(filtroOfrece, actividades);
+}
+
+
+/* CONSTRUIR CONTENIDO SEGURO DE LAS VENTANAS EMERGENTES */
+
+function agregarSeccion(contenedor, titulo, contenido) {
+  if (!contenido) return;
+
+  const seccion = document.createElement("div");
+  seccion.className = "popup-seccion";
+
+  const negrita = document.createElement("strong");
+  negrita.textContent = titulo + ": ";
+
+  const texto = document.createElement("span");
+  texto.textContent = contenido;
+
+  seccion.appendChild(negrita);
+  seccion.appendChild(texto);
+  contenedor.appendChild(seccion);
+}
+
+
+function crearPopup(registro) {
+  const contenedor = document.createElement("div");
+
+  const titulo = document.createElement("div");
+  titulo.className = "popup-titulo";
+  titulo.textContent = registro.nombre || "Iniciativa";
+  contenedor.appendChild(titulo);
+
+  agregarSeccion(
+    contenedor,
+    "Descripción",
+    registro.breve_descripcion
+  );
+
+  agregarSeccion(
+    contenedor,
+    "Tipo de iniciativa",
+    convertirLista(registro.tipo_iniciativa).join(", ")
+  );
+
+  agregarSeccion(
+    contenedor,
+    "¿Qué podemos encontrar?",
+    convertirLista(registro.actividades_servicios).join(", ")
+  );
+
+  agregarSeccion(
+    contenedor,
+    "¿Quiénes encabezan?",
+    convertirLista(registro.sectores_que_encabezan).join(", ")
+  );
+
+  agregarSeccion(
+    contenedor,
+    "Municipio",
+    registro.municipio
+  );
+
+  agregarSeccion(
+    contenedor,
+    "Contacto",
+    registro.contacto_publico
+  );
+
+  return contenedor;
+}
+
+
+/* MOSTRAR INICIATIVAS */
+
+function pintar() {
+  markers.forEach(marker => mapa.removeLayer(marker));
+  markers = [];
+
+  lista.innerHTML = "";
+
+  const municipio = filtroMunicipio.value;
+  const tipo = filtroTipo.value;
+  const actividad = filtroOfrece.value;
+
+  let cantidad = 0;
+
+  registros.forEach(registro => {
+
+    if (municipio && registro.municipio !== municipio) return;
+
+    const tipos = convertirLista(registro.tipo_iniciativa);
+    const actividades = convertirLista(registro.actividades_servicios);
+
+    if (tipo && !tipos.includes(tipo)) return;
+
+    if (actividad && !actividades.includes(actividad)) return;
+
+    const latitud = Number(registro.latitud);
+    const longitud = Number(registro.longitud);
+
+    if (
+      !Number.isFinite(latitud) ||
+      !Number.isFinite(longitud) ||
+      latitud < -90 || latitud > 90 ||
+      longitud < -180 || longitud > 180
+    ) {
+      return;
+    }
+
+    const marker = L.marker([latitud, longitud]).addTo(mapa);
+
+    marker.bindPopup(crearPopup(registro));
+
+    markers.push(marker);
+    cantidad++;
+
+    const elemento = document.createElement("div");
+    elemento.className = "iniciativa";
+    elemento.textContent =
+      (registro.nombre || "Iniciativa sin nombre") +
+      (registro.municipio ? " — " + registro.municipio : "");
+
+    elemento.addEventListener("click", () => {
+      mapa.setView([latitud, longitud], 15);
+      marker.openPopup();
+    });
+
+    lista.appendChild(elemento);
+  });
+
+  estadoMapa.textContent =
+    cantidad === 1
+      ? "Se encontró 1 iniciativa."
+      : "Se encontraron " + cantidad + " iniciativas.";
+
+  if (cantidad === 0) {
+    const mensaje = document.createElement("p");
+    mensaje.textContent =
+      "No hay iniciativas que coincidan con estos filtros.";
+    lista.appendChild(mensaje);
+  }
+}
+
+
+/* FILTROS */
+
+filtroMunicipio.addEventListener("change", pintar);
+filtroTipo.addEventListener("change", pintar);
+filtroOfrece.addEventListener("change", pintar);
+
+
+/* CONSULTAR GOOGLE APPS SCRIPT MEDIANTE JSONP */
+
+function cargarRegistros() {
+  if (API_URL.indexOf("PEGA_AQUI") !== -1) {
+    estadoMapa.textContent =
+      "Falta configurar la dirección de conexión.";
+    return;
+  }
+
+  const script = document.createElement("script");
+
+  script.src =
+    API_URL +
+    "?callback=recibirRegistrosEnhuertando&t=" +
+    Date.now();
+
+  script.onerror = function() {
+    estadoMapa.textContent =
+      "No fue posible conectar con la base de datos. Intenta recargar la página.";
+  };
+
+  document.body.appendChild(script);
+}
+
+
+/* ESTA FUNCIÓN RECIBE LOS REGISTROS */
+
+window.recibirRegistrosEnhuertando = function(datos) {
+
+  if (!Array.isArray(datos)) {
+    estadoMapa.textContent =
+      "La respuesta recibida no tiene el formato esperado.";
+    return;
+  }
+
+  registros = datos;
+
+  llenarFiltros();
+  pintar();
+
+  setTimeout(() => mapa.invalidateSize(), 300);
+};
+
+
+/* INICIAR */
+
+cargarRegistros();
 
 </script>
+
 <script src="header.js"></script>
+
 </body>
 </html>
