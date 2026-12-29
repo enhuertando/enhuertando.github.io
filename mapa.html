@@ -72,6 +72,9 @@ html, body {
   margin-bottom: 16px;
   box-sizing: border-box;
   font: inherit;
+  background: white;
+  border: 1px solid #A9A18E;
+  border-radius: 4px;
 }
 
 .iniciativa {
@@ -207,7 +210,7 @@ html, body {
     <hr>
 
     <h3>Iniciativas registradas</h3>
-    <p id="estadoMapa">Cargando iniciativas...</p>
+    <p id="estadoMapa" aria-live="polite">Cargando iniciativas...</p>
     <div id="lista"></div>
 
   </div>
@@ -216,19 +219,20 @@ html, body {
 
 </div>
 
-
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
 
-/*
- * Después de crear la nueva implementación de Apps Script,
- * coloca aquí la dirección que termina en /exec.
- */
+/* =====================================
+   CONEXIÓN CON GOOGLE APPS SCRIPT
+===================================== */
+
 const API_URL = "https://script.google.com/macros/s/AKfycbwQtsNFbvg6ajq7hAAd2GW59OTMkS2fQ8LKQaAc6WKX7HpWls0pjK4epaMvBkku6MYB/exec";
 
 
-/* INICIALIZAR MAPA */
+/* =====================================
+   INICIALIZAR MAPA
+===================================== */
 
 const mapa = L.map("map").setView([17.07, -96.72], 8);
 
@@ -239,82 +243,180 @@ L.tileLayer(
   }
 ).addTo(mapa);
 
-setTimeout(() => mapa.invalidateSize(), 400);
-
-window.addEventListener("resize", () => {
+function actualizarTamanoMapa() {
   mapa.invalidateSize();
-});
+}
+
+setTimeout(actualizarTamanoMapa, 400);
+
+window.addEventListener("resize", actualizarTamanoMapa);
 
 
-/* ELEMENTOS Y DATOS */
+/* =====================================
+   ELEMENTOS Y VARIABLES
+===================================== */
 
 const filtroMunicipio = document.getElementById("filtroMunicipio");
 const filtroTipo = document.getElementById("filtroTipo");
 const filtroOfrece = document.getElementById("filtroOfrece");
+
 const lista = document.getElementById("lista");
 const estadoMapa = document.getElementById("estadoMapa");
 
 let registros = [];
 let markers = [];
+let datosCargados = false;
 
 
-/* CONVERTIR TEXTO EN LISTAS */
+/* =====================================
+   CONVERTIR TEXTO EN LISTAS
+===================================== */
 
 function convertirLista(valor) {
-  if (Array.isArray(valor)) return valor;
+
+  if (Array.isArray(valor)) {
+    return valor
+      .map(item => String(item).trim())
+      .filter(Boolean);
+  }
 
   if (!valor) return [];
 
-  return String(valor)
+  // También admite listas almacenadas como JSON.
+  const texto = String(valor).trim();
+
+  if (texto.startsWith("[") && texto.endsWith("]")) {
+    try {
+      const resultado = JSON.parse(texto);
+
+      if (Array.isArray(resultado)) {
+        return resultado
+          .map(item => String(item).trim())
+          .filter(Boolean);
+      }
+    } catch (error) {
+      console.warn("No se pudo interpretar la lista:", texto);
+    }
+  }
+
+  return texto
     .split(",")
     .map(item => item.trim())
     .filter(Boolean);
 }
 
 
-/* AGREGAR OPCIONES A LOS FILTROS */
+/* =====================================
+   NORMALIZAR REGISTROS
+===================================== */
+
+function normalizarRegistro(registro) {
+
+  return {
+    ...registro,
+
+    nombre: registro.nombre || "",
+
+    breve_descripcion:
+      registro.breve_descripcion ||
+      registro.descripcion ||
+      "",
+
+    municipio: String(registro.municipio || "").trim(),
+
+    tipo_iniciativa: convertirLista(
+      registro.tipo_iniciativa
+    ),
+
+    actividades_servicios: convertirLista(
+      registro.actividades_servicios ||
+      registro.ofrece
+    ),
+
+    sectores_que_encabezan: convertirLista(
+      registro.sectores_que_encabezan
+    ),
+
+    contacto_publico: registro.contacto_publico || "",
+
+    latitud: registro.latitud,
+    longitud: registro.longitud
+  };
+
+}
+
+
+/* =====================================
+   AGREGAR OPCIONES A LOS FILTROS
+===================================== */
 
 function llenarFiltro(selector, valores) {
+
+  // Cada vez que se actualiza el filtro,
+  // su opción inicial vuelve a ser TODOS.
   selector.innerHTML = "";
 
   const todos = document.createElement("option");
   todos.value = "";
   todos.textContent = "Todos";
+
   selector.appendChild(todos);
 
-  valores.sort((a, b) => a.localeCompare(b, "es"));
+  const valoresUnicos = [...new Set(
+    valores
+      .map(valor => String(valor).trim())
+      .filter(Boolean)
+  )];
 
-  valores.forEach(valor => {
+  valoresUnicos.sort((a, b) =>
+    a.localeCompare(b, "es")
+  );
+
+  valoresUnicos.forEach(valor => {
+
     const opcion = document.createElement("option");
+
     opcion.value = valor;
     opcion.textContent = valor;
+
     selector.appendChild(opcion);
+
   });
+
 }
 
 
+/* =====================================
+   LLENAR LOS TRES FILTROS
+===================================== */
+
 function llenarFiltros() {
-  const municipios = [...new Set(
-    registros.map(reg => reg.municipio).filter(Boolean)
-  )];
 
-  const tipos = [...new Set(
-    registros.flatMap(reg => convertirLista(reg.tipo_iniciativa))
-  )];
+  const municipios = registros.map(
+    registro => registro.municipio
+  );
 
-  const actividades = [...new Set(
-    registros.flatMap(reg => convertirLista(reg.actividades_servicios))
-  )];
+  const tipos = registros.flatMap(
+    registro => registro.tipo_iniciativa
+  );
+
+  const actividades = registros.flatMap(
+    registro => registro.actividades_servicios
+  );
 
   llenarFiltro(filtroMunicipio, municipios);
   llenarFiltro(filtroTipo, tipos);
   llenarFiltro(filtroOfrece, actividades);
+
 }
 
 
-/* CONSTRUIR CONTENIDO SEGURO DE LAS VENTANAS EMERGENTES */
+/* =====================================
+   CONSTRUIR VENTANAS EMERGENTES
+===================================== */
 
 function agregarSeccion(contenedor, titulo, contenido) {
+
   if (!contenido) return;
 
   const seccion = document.createElement("div");
@@ -328,16 +430,21 @@ function agregarSeccion(contenedor, titulo, contenido) {
 
   seccion.appendChild(negrita);
   seccion.appendChild(texto);
+
   contenedor.appendChild(seccion);
+
 }
 
 
 function crearPopup(registro) {
+
   const contenedor = document.createElement("div");
 
   const titulo = document.createElement("div");
+
   titulo.className = "popup-titulo";
   titulo.textContent = registro.nombre || "Iniciativa";
+
   contenedor.appendChild(titulo);
 
   agregarSeccion(
@@ -349,19 +456,19 @@ function crearPopup(registro) {
   agregarSeccion(
     contenedor,
     "Tipo de iniciativa",
-    convertirLista(registro.tipo_iniciativa).join(", ")
+    registro.tipo_iniciativa.join(", ")
   );
 
   agregarSeccion(
     contenedor,
     "¿Qué podemos encontrar?",
-    convertirLista(registro.actividades_servicios).join(", ")
+    registro.actividades_servicios.join(", ")
   );
 
   agregarSeccion(
     contenedor,
     "¿Quiénes encabezan?",
-    convertirLista(registro.sectores_que_encabezan).join(", ")
+    registro.sectores_que_encabezan.join(", ")
   );
 
   agregarSeccion(
@@ -376,18 +483,75 @@ function crearPopup(registro) {
     registro.contacto_publico
   );
 
+  if (registro.ubicacion_aproximada === "Sí" ||
+      registro.ubicacion_aproximada === true) {
+
+    agregarSeccion(
+      contenedor,
+      "Ubicación",
+      "Punto aproximado"
+    );
+
+  }
+
   return contenedor;
+
 }
 
 
-/* MOSTRAR INICIATIVAS */
+/* =====================================
+   COMPROBAR COORDENADAS
+===================================== */
+
+function obtenerCoordenadas(registro) {
+
+  if (
+    registro.latitud === null ||
+    registro.latitud === undefined ||
+    String(registro.latitud).trim() === "" ||
+    registro.longitud === null ||
+    registro.longitud === undefined ||
+    String(registro.longitud).trim() === ""
+  ) {
+    return null;
+  }
+
+  const latitud = Number(registro.latitud);
+  const longitud = Number(registro.longitud);
+
+  if (
+    !Number.isFinite(latitud) ||
+    !Number.isFinite(longitud) ||
+    latitud < -90 ||
+    latitud > 90 ||
+    longitud < -180 ||
+    longitud > 180
+  ) {
+    return null;
+  }
+
+  return [latitud, longitud];
+
+}
+
+
+/* =====================================
+   MOSTRAR INICIATIVAS
+===================================== */
 
 function pintar() {
-  markers.forEach(marker => mapa.removeLayer(marker));
+
+  // Quitar los marcadores anteriores.
+  markers.forEach(marker => {
+    mapa.removeLayer(marker);
+  });
+
   markers = [];
 
+  // Limpiar el listado.
   lista.innerHTML = "";
 
+  // Leer filtros.
   const municipio = filtroMunicipio.value;
   const tipo = filtroTipo.value;
   const actividad = filtroOfrece.value;
@@ -396,76 +560,185 @@ function pintar() {
 
   registros.forEach(registro => {
 
-    if (municipio && registro.municipio !== municipio) return;
+    /*
+      IMPORTANTE:
 
-    const tipos = convertirLista(registro.tipo_iniciativa);
-    const actividades = convertirLista(registro.actividades_servicios);
+      Un filtro vacío significa TODOS.
 
-    if (tipo && !tipos.includes(tipo)) return;
-
-    if (actividad && !actividades.includes(actividad)) return;
-
-    const latitud = Number(registro.latitud);
-    const longitud = Number(registro.longitud);
+      Por tanto, si los tres filtros están vacíos,
+      ninguna iniciativa queda excluida.
+    */
 
     if (
-      !Number.isFinite(latitud) ||
-      !Number.isFinite(longitud) ||
-      latitud < -90 || latitud > 90 ||
-      longitud < -180 || longitud > 180
+      municipio &&
+      registro.municipio !== municipio
     ) {
       return;
     }
 
-    const marker = L.marker([latitud, longitud]).addTo(mapa);
+    if (
+      tipo &&
+      !registro.tipo_iniciativa.includes(tipo)
+    ) {
+      return;
+    }
+
+    if (
+      actividad &&
+      !registro.actividades_servicios.includes(actividad)
+    ) {
+      return;
+    }
+
+    // Comprobar coordenadas.
+    const coordenadas = obtenerCoordenadas(registro);
+
+    if (!coordenadas) {
+      return;
+    }
+
+    const latitud = coordenadas[0];
+    const longitud = coordenadas[1];
+
+    // Crear marcador.
+    const marker = L.marker(coordenadas).addTo(mapa);
 
     marker.bindPopup(crearPopup(registro));
 
     markers.push(marker);
+
     cantidad++;
 
+    // Crear elemento del listado.
     const elemento = document.createElement("div");
+
     elemento.className = "iniciativa";
+
     elemento.textContent =
       (registro.nombre || "Iniciativa sin nombre") +
-      (registro.municipio ? " — " + registro.municipio : "");
+      (registro.municipio
+        ? " — " + registro.municipio
+        : "");
 
     elemento.addEventListener("click", () => {
-      mapa.setView([latitud, longitud], 15);
+
+      mapa.setView(coordenadas, 15);
+
       marker.openPopup();
+
     });
 
     lista.appendChild(elemento);
+
   });
 
-  estadoMapa.textContent =
-    cantidad === 1
-      ? "Se encontró 1 iniciativa."
-      : "Se encontraron " + cantidad + " iniciativas.";
+
+  // ACTUALIZAR MENSAJE DE RESULTADOS
+
+  if (cantidad === 1) {
+
+    estadoMapa.textContent =
+      "Se encontró 1 iniciativa.";
+
+  } else {
+
+    estadoMapa.textContent =
+      "Se encontraron " + cantidad + " iniciativas.";
+
+  }
+
+
+  // MENSAJE CUANDO NO HAY RESULTADOS
 
   if (cantidad === 0) {
+
     const mensaje = document.createElement("p");
-    mensaje.textContent =
-      "No hay iniciativas que coincidan con estos filtros.";
+
+    if (registros.length === 0) {
+
+      mensaje.textContent =
+        "Todavía no hay iniciativas aprobadas disponibles para mostrar.";
+
+    } else {
+
+      mensaje.textContent =
+        "No hay iniciativas que coincidan con los filtros seleccionados. Prueba seleccionando «Todos».";
+
+    }
+
     lista.appendChild(mensaje);
+
   }
+
 }
 
 
-/* FILTROS */
+/* =====================================
+   CAMBIOS EN LOS FILTROS
+===================================== */
 
 filtroMunicipio.addEventListener("change", pintar);
+
 filtroTipo.addEventListener("change", pintar);
+
 filtroOfrece.addEventListener("change", pintar);
 
 
-/* CONSULTAR GOOGLE APPS SCRIPT MEDIANTE JSONP */
+/* =====================================
+   RECIBIR REGISTROS MEDIANTE JSONP
+===================================== */
+
+window.recibirRegistrosEnhuertando = function(datos) {
+
+  if (!Array.isArray(datos)) {
+
+    estadoMapa.textContent =
+      "La respuesta recibida no tiene el formato esperado.";
+
+    console.error("Respuesta recibida:", datos);
+
+    return;
+
+  }
+
+  // Preparar los registros.
+  registros = datos.map(normalizarRegistro);
+
+  datosCargados = true;
+
+  // Cargar filtros.
+  llenarFiltros();
+
+  // Mostrar todas las iniciativas.
+  // Los tres filtros están inicialmente en TODOS.
+  pintar();
+
+  // Ajustar el mapa.
+  setTimeout(actualizarTamanoMapa, 300);
+
+  console.log(
+    "Enhuertando: registros recibidos:",
+    registros.length
+  );
+
+};
+
+
+/* =====================================
+   CARGAR DATOS DESDE APPS SCRIPT
+===================================== */
 
 function cargarRegistros() {
-  if (API_URL.indexOf("PEGA_AQUI") !== -1) {
+
+  estadoMapa.textContent = "Cargando iniciativas...";
+
+  if (!API_URL || !API_URL.endsWith("/exec")) {
+
     estadoMapa.textContent =
-      "Falta configurar la dirección de conexión.";
+      "La dirección de conexión con la base de datos no es válida.";
+
     return;
+
   }
 
   const script = document.createElement("script");
@@ -476,34 +749,24 @@ function cargarRegistros() {
     Date.now();
 
   script.onerror = function() {
+
     estadoMapa.textContent =
       "No fue posible conectar con la base de datos. Intenta recargar la página.";
+
+    console.error("Error al consultar Apps Script.");
+
+    script.remove();
+
   };
 
   document.body.appendChild(script);
+
 }
 
 
-/* ESTA FUNCIÓN RECIBE LOS REGISTROS */
-
-window.recibirRegistrosEnhuertando = function(datos) {
-
-  if (!Array.isArray(datos)) {
-    estadoMapa.textContent =
-      "La respuesta recibida no tiene el formato esperado.";
-    return;
-  }
-
-  registros = datos;
-
-  llenarFiltros();
-  pintar();
-
-  setTimeout(() => mapa.invalidateSize(), 300);
-};
-
-
-/* INICIAR */
+/* =====================================
+   INICIAR MAPA
+===================================== */
 
 cargarRegistros();
 
