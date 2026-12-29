@@ -495,17 +495,17 @@ placeholder="WhatsApp, correo, página web o redes sociales"></textarea>
 <div class="campo">
 <p class="pregunta">Verificación antispam *</p>
 <p class="ayuda">Completa la verificación para poder  el registro.</p>
-<div id="turnstile"></div>
-class="cf-turnstile"
-data-sitekey="0x4AAAAAAHINhiUgUN0baGw6"
-data-callback="turnstileExito"
-data-expired-callback="turnstileExpirado"
-data-error-callback="turnstileError">
-</div>
+
+<div class="campo">
+  <p class="pregunta">Verificación antispam *</p>
+  <p class="ayuda">
+    Completa la verificación para poder enviar el registro.
+  </p>
+  <div id="turnstile"></div>
 </div>
 
 
-<button type="submit" id="boton"> iniciativa</button>
+<button type="submit" id="botonEnviar">Enviar iniciativa</button>
 
 <div id="mensaje" role="status" aria-live="polite"></div>
 
@@ -530,7 +530,7 @@ let municipios = [];
 
 const selectorMunicipio = document.getElementById("municipio");
 
-function renderMunicipios(lista) {
+function renderMunicipios(lista, seleccionado = "") {
   selectorMunicipio.innerHTML = "";
 
   const inicial = document.createElement("option");
@@ -538,17 +538,34 @@ function renderMunicipios(lista) {
   inicial.textContent = "Selecciona un municipio";
   selectorMunicipio.appendChild(inicial);
 
+  // Conservar el municipio seleccionado aunque no coincida
+  // con el texto que se está buscando.
+  if (seleccionado && !lista.includes(seleccionado)) {
+    const opcionActual = document.createElement("option");
+    opcionActual.value = seleccionado;
+    opcionActual.textContent = seleccionado;
+    opcionActual.selected = true;
+    selectorMunicipio.appendChild(opcionActual);
+  }
+
   lista.forEach(municipio => {
     const opcion = document.createElement("option");
     opcion.value = municipio;
     opcion.textContent = municipio;
+
+    if (municipio === seleccionado) {
+      opcion.selected = true;
+    }
+
     selectorMunicipio.appendChild(opcion);
   });
 }
 
 fetch("https://enhuertando.github.io/municipios_oaxaca.json")
   .then(respuesta => {
-    if (!respuesta.ok) throw new Error("No se pudo cargar la lista.");
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar la lista.");
+    }
     return respuesta.json();
   })
   .then(datos => {
@@ -559,20 +576,24 @@ fetch("https://enhuertando.github.io/municipios_oaxaca.json")
     console.error(error);
     selectorMunicipio.innerHTML =
       '<option value="">No se pudo cargar la lista</option>';
-    mostrarMensaje("No fue posible cargar los municipios. Intenta recargar la página.", "error");
+
+    mostrarMensaje(
+      "No fue posible cargar los municipios. Intenta recargar la página.",
+      "error"
+    );
   });
 
 document.getElementById("busquedaMunicipio")
   .addEventListener("input", function() {
     const texto = this.value.trim().toLowerCase();
+    const seleccionado = selectorMunicipio.value;
 
     const filtrados = municipios.filter(municipio =>
       municipio.toLowerCase().includes(texto)
     );
 
-    renderMunicipios(filtrados);
+    renderMunicipios(filtrados, seleccionado);
   });
-
 
 /* MAPA */
 
@@ -800,7 +821,6 @@ document.getElementById("formulario")
         "exito"
       );
 
-      limpiarFormulario();
 
     } catch (error) {
       console.error(error);
