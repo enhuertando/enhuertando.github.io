@@ -648,21 +648,21 @@ mapa.on("click", function(evento) {
   }
 });
 
-document.getElementById("aproximada")
-  .addEventListener("change", function() {
-    modoAproximado = this.checked;
+document.getElementById("aproximada").addEventListener("change", function() {
+  modoAproximado = this.checked;
 
-    if (modoAproximado) {
-      colocarMarcador(ZOCALO, false);
-      mapa.setView(ZOCALO, 15);
-      actualizarEstado("Se utilizará una ubicación aproximada en el Zócalo de Oaxaca.");
-    } else {
-      if (marcador) mapa.removeLayer(marcador);
-      marcador = null;
-      actualizarEstado("Sin ubicación seleccionada.");
-    }
-  });
+  // Al cambiar el modo, se elimina el marcador anterior
+  if (marcador) {
+    mapa.removeLayer(marcador);
+    marcador = null;
+  }
 
+  if (modoAproximado) {
+    actualizarEstado("Haz clic en una zona aproximada dentro de tu municipio. No marques la dirección exacta.");
+  } else {
+    actualizarEstado("Modo de ubicación exacta. Haz clic en el mapa para colocar el marcador.");
+  }
+});
 
 /* SELECCIONES MÚLTIPLES */
 
