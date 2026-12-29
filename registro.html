@@ -444,13 +444,22 @@ placeholder="Describe brevemente la iniciativa..."></textarea>
 <div class="campo">
 <span class="pregunta">6. Ubicación de la iniciativa *</span>
 <p class="ayuda">
-Haz clic en el mapa para colocar el punto donde se encuentra la iniciativa. Puedes arrastrar el marcador para ajustar su ubicación.
+Haz clic en el mapa para colocar el punto donde se encuentra la iniciativa. Si prefieres proteger su ubicación exacta, activa la casilla de ubicación aproximada y marca una zona cercana dentro de tu municipio. Puedes arrastrar el marcador para ajustar su ubicación.
 </p>
 
 <label class="checkbox-label">
-<input type="checkbox" id="aproximada">
-<span>Prefiero no indicar la ubicación exacta. Mi iniciativa aparecerá en una ubicación aproximada en el Zócalo de la ciudad de Oaxaca.</span>
+  <input type="checkbox" id="aproximada">
+  <span>
+    Prefiero no indicar la ubicación exacta. Marcaré un punto aproximado
+    dentro de mi municipio para proteger la ubicación de la iniciativa.
+  </span>
 </label>
+
+<p class="ayuda">
+  Si eliges esta opción, coloca el marcador en una zona cercana, pero no
+  en la dirección exacta de la iniciativa. Procura que el punto esté
+  dentro del municipio seleccionado.
+</p>
 
 <div id="map"></div>
 <div class="pin-status" id="estadoPin">Sin ubicación seleccionada.</div>
