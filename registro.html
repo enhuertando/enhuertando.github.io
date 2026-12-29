@@ -133,6 +133,41 @@ textarea {
   color: #465B42;
 }
 
+#sugerenciasMunicipios {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #A9A18E;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+
+#sugerenciasMunicipios button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 0;
+  border-bottom: 1px solid #e5e0d5;
+  border-radius: 0;
+  background: #ffffff;
+  color: #292B25;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+#sugerenciasMunicipios button:hover {
+  background: #F0EBDD;
+  color: #292B25;
+}
+  
 button {
   background: #A63D32;
   color: white;
@@ -502,6 +537,7 @@ Escribe parte del nombre y selecciona el municipio correspondiente en las sugere
   Escribe al menos dos letras para buscar tu municipio.
 </div>
 
+</div>
 <!-- 6. UBICACIÓN -->
 
 <div class="campo">
