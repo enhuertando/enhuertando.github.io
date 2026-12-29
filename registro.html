@@ -194,8 +194,8 @@ button:disabled {
 </style>
 
 <script
-  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-  async defer>
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileCargado&render=explicit"
+  defer>
 </script>
 </head>
 
@@ -495,7 +495,7 @@ placeholder="WhatsApp, correo, página web o redes sociales"></textarea>
 <div class="campo">
 <p class="pregunta">Verificación antispam *</p>
 <p class="ayuda">Completa la verificación para poder enviar el registro.</p>
-<div id="turnstile"
+<div id="turnstile"></div>
 class="cf-turnstile"
 data-sitekey="0x4AAAAAAHINhiUgUN0baGw6"
 data-callback="turnstileExito"
@@ -665,17 +665,26 @@ document.querySelectorAll('input[name="sectores"]')
 
 let tokenTurnstile = "";
 
-function turnstileExito(token) {
-  tokenTurnstile = token;
-}
+function turnstileCargado() {
+  window.turnstile.render("#turnstile", {
+    sitekey: "0x4AAAAAAHINhiUgUN0baGw6",
 
-function turnstileExpirado() {
-  tokenTurnstile = "";
-}
+    callback: function(token) {
+      tokenTurnstile = token;
+    },
 
-function turnstileError() {
-  tokenTurnstile = "";
-  mostrarMensaje("No se pudo completar la verificación antispam. Recarga la página e inténtalo de nuevo.", "error");
+    "expired-callback": function() {
+      tokenTurnstile = "";
+    },
+
+    "error-callback": function() {
+      tokenTurnstile = "";
+      mostrarMensaje(
+        "No se pudo completar la verificación antispam. Recarga la página e inténtalo de nuevo.",
+        "error"
+      );
+    }
+  });
 }
 
 
