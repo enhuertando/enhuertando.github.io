@@ -90,17 +90,6 @@ textarea {
   accent-color: #465B42;
 }
 
-.opcion strong {
-  display: block;
-}
-
-.opcion small {
-  display: block;
-  color: #626256;
-  margin-top: 3px;
-  font-size: 0.88rem;
-}
-
 .subtitulo-opciones {
   font-weight: 700;
   color: #465B42;
@@ -136,6 +125,12 @@ textarea {
 
 #turnstile {
   margin: 22px 0;
+}
+
+#estadoMunicipios {
+  font-size: 0.9rem;
+  margin-top: 7px;
+  color: #465B42;
 }
 
 button {
@@ -197,6 +192,7 @@ button:disabled {
   src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileCargado&render=explicit"
   defer>
 </script>
+
 </head>
 
 <body>
@@ -224,10 +220,14 @@ Cualquier duda, escribe a:
 
 <form id="formulario">
 
+<!-- 1. NOMBRE -->
+
 <div class="campo">
 <label for="nombre">1. Nombre de la iniciativa *</label>
 <input id="nombre" type="text" maxlength="180" required>
 </div>
+
+<!-- 2. DESCRIPCIÓN -->
 
 <div class="campo">
 <label for="descripcion">2. Breve descripción</label>
@@ -238,8 +238,12 @@ Cuéntanos brevemente qué hacen, cuál es su propósito o qué hace especial a 
 placeholder="Describe brevemente la iniciativa..."></textarea>
 </div>
 
+<!-- 3. TIPO DE INICIATIVA -->
+
 <div class="campo">
+
 <span class="pregunta">3. Tipo de iniciativa *</span>
+
 <p class="ayuda">
 ¿Qué tipo de proyecto, espacio, organización o experiencia es tu iniciativa? Puedes seleccionar varias opciones si realiza distintas actividades o pertenece a más de una categoría.
 </p>
@@ -311,11 +315,15 @@ placeholder="Describe brevemente la iniciativa..."></textarea>
 <div class="grupo-opciones" style="margin-top:12px">
 <label class="opcion"><input type="checkbox" name="tipo" value="Otra iniciativa"><span>Otra iniciativa</span></label>
 </div>
+
 </div>
 
+<!-- 4. QUÉ PODEMOS ENCONTRAR -->
 
 <div class="campo">
+
 <span class="pregunta">4. ¿Qué podemos encontrar?</span>
+
 <p class="ayuda">
 ¿Qué ofrece, produce, promueve o realiza esta iniciativa? Puedes seleccionar varias opciones. Incluye productos, servicios, actividades, tecnologías, espacios de aprendizaje y acciones comunitarias.
 </p>
@@ -350,59 +358,77 @@ placeholder="Describe brevemente la iniciativa..."></textarea>
 
 <div class="subtitulo-opciones">Agua y saneamiento</div>
 <div class="grupo-opciones">
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Captación de agua de lluvia">
-<span><strong>Captación de agua de lluvia</strong><small>Sistemas para recolectar y aprovechar el agua de lluvia.</small></span>
+<span>Captación de agua de lluvia</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Almacenamiento de agua">
 <span>Almacenamiento de agua</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Filtración y potabilización">
-<span><strong>Filtración y potabilización</strong><small>Sistemas para filtrar o mejorar la calidad del agua.</small></span>
+<span>Filtración y potabilización</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Tratamiento de aguas residuales">
 <span>Tratamiento de aguas residuales</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Reutilización de aguas grises">
-<span><strong>Reutilización de aguas grises</strong><small>Aprovechamiento del agua de lavabos, regaderas u otros usos domésticos.</small></span>
+<span>Reutilización de aguas grises</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Baños secos">
-<span><strong>Baños secos</strong><small>Sanitarios que no utilizan agua para el arrastre de excretas.</small></span>
+<span>Baños secos</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Sistemas de saneamiento ecológico">
 <span>Sistemas de saneamiento ecológico</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Talleres sobre cuidado del agua">
 <span>Talleres sobre cuidado del agua</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Asesoría en gestión del agua">
 <span>Asesoría en gestión del agua</span>
 </label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Tecnologías y ecotecnias para el uso eficiente del agua">
 <span>Tecnologías y ecotecnias para el uso eficiente del agua</span>
 </label>
+
 </div>
 
 <div class="subtitulo-opciones">Formación y aprendizaje</div>
 <div class="grupo-opciones">
+
 <label class="opcion"><input type="checkbox" name="actividades" value="Talleres"><span>Talleres</span></label>
+
 <label class="opcion"><input type="checkbox" name="actividades" value="Cursos y capacitación"><span>Cursos y capacitación</span></label>
+
 <label class="opcion"><input type="checkbox" name="actividades" value="Asesoría técnica"><span>Asesoría técnica</span></label>
+
 <label class="opcion"><input type="checkbox" name="actividades" value="Visitas guiadas"><span>Visitas guiadas</span></label>
+
 <label class="opcion"><input type="checkbox" name="actividades" value="Demostraciones"><span>Demostraciones</span></label>
+
 <label class="opcion">
 <input type="checkbox" name="actividades" value="Escuela de campo">
-<span><strong>Escuela de campo</strong><small>Aprendizaje colectivo basado en la experimentación y el intercambio de saberes.</small></span>
+<span>Escuela de campo</span>
 </label>
+
 </div>
 
 <div class="subtitulo-opciones">Organización y participación</div>
@@ -428,46 +454,71 @@ placeholder="Describe brevemente la iniciativa..."></textarea>
 <label class="opcion"><input type="checkbox" name="actividades" value="¡Amistades!"><span>¡Amistades!</span></label>
 <label class="opcion"><input type="checkbox" name="actividades" value="Otro"><span>Otro</span></label>
 </div>
+
 </div>
 
+<!-- 5. MUNICIPIO -->
 
 <div class="campo">
-<label for="busquedaMunicipio">5. ¿En qué municipio se ubica? *</label>
-<p class="ayuda">Escribe parte del nombre para encontrarlo y después selecciónalo en la lista.</p>
-<input id="busquedaMunicipio" type="text" placeholder="Buscar municipio...">
-<select id="municipio" required>
-<option value="">Cargando municipios...</option>
-</select>
+
+<label for="municipio">5. ¿En qué municipio se ubica? *</label>
+
+<p class="ayuda">
+Escribe parte del nombre y selecciona el municipio correspondiente en las sugerencias.
+</p>
+
+<input
+  id="municipio"
+  type="text"
+  list="listaMunicipios"
+  placeholder="Escribe para buscar un municipio..."
+  autocomplete="off"
+  required
+>
+
+<datalist id="listaMunicipios"></datalist>
+
+<div id="estadoMunicipios" aria-live="polite">
+Cargando municipios...
 </div>
 
+</div>
+
+<!-- 6. UBICACIÓN -->
 
 <div class="campo">
+
 <span class="pregunta">6. Ubicación de la iniciativa *</span>
+
 <p class="ayuda">
 Haz clic en el mapa para colocar el punto donde se encuentra la iniciativa. Si prefieres proteger su ubicación exacta, activa la casilla de ubicación aproximada y marca una zona cercana dentro de tu municipio. Puedes arrastrar el marcador para ajustar su ubicación.
 </p>
 
 <label class="checkbox-label">
-  <input type="checkbox" id="aproximada">
-  <span>
-    Prefiero no indicar la ubicación exacta. Marcaré un punto aproximado
-    dentro de mi municipio para proteger la ubicación de la iniciativa.
-  </span>
+<input type="checkbox" id="aproximada">
+<span>
+Prefiero no indicar la ubicación exacta. Marcaré un punto aproximado dentro de mi municipio para proteger la ubicación de la iniciativa.
+</span>
 </label>
 
 <p class="ayuda">
-  Si eliges esta opción, coloca el marcador en una zona cercana, pero no
-  en la dirección exacta de la iniciativa. Procura que el punto esté
-  dentro del municipio seleccionado.
+Si eliges esta opción, coloca el marcador en una zona cercana, pero no en la dirección exacta de la iniciativa. Procura que el punto esté dentro del municipio seleccionado.
 </p>
 
 <div id="map"></div>
-<div class="pin-status" id="estadoPin">Sin ubicación seleccionada.</div>
+
+<div class="pin-status" id="estadoPin">
+Sin ubicación seleccionada.
 </div>
 
+</div>
+
+<!-- 7. QUIÉNES ENCABEZAN -->
 
 <div class="campo">
+
 <span class="pregunta">7. ¿Quiénes encabezan la iniciativa?</span>
+
 <p class="ayuda">
 Queremos reconocer la diversidad de personas y colectivos que impulsan estas experiencias. Puedes seleccionar varias opciones.
 </p>
@@ -480,245 +531,67 @@ Queremos reconocer la diversidad de personas y colectivos que impulsan estas exp
 <label class="opcion"><input type="checkbox" name="sectores" value="Personas de la comunidad LGBTI+"><span>Personas de la comunidad LGBTI+</span></label>
 <label class="opcion"><input type="checkbox" name="sectores" value="No aplica" id="noAplica"><span>No aplica / Prefiero no especificar</span></label>
 </div>
+
 </div>
 
+<!-- 8. CONTACTO -->
 
 <div class="campo">
+
 <label for="contacto">8. Datos de contacto (opcional)</label>
+
 <p class="ayuda">
 Estos datos aparecerán públicamente en el mapa. Comparte únicamente información que quieras hacer pública.
 </p>
+
 <textarea id="contacto" maxlength="500"
 placeholder="WhatsApp, correo, página web o redes sociales"></textarea>
+
 </div>
 
+<!-- 9. CONSENTIMIENTO -->
 
 <div class="campo">
+
 <label class="checkbox-label">
 <input type="checkbox" id="consentimiento" required>
-<span>9. He leído el Aviso de Privacidad y acepto que la información de esta iniciativa sea publicada en el mapa de Enhuertando. *</span>
+<span>
+9. He leído el Aviso de Privacidad y acepto que la información de esta iniciativa sea publicada en el mapa de Enhuertando. *
+</span>
 </label>
+
 </div>
 
+<!-- VERIFICACIÓN ANTISPAM -->
 
 <div class="campo">
+
 <p class="pregunta">Verificación antispam *</p>
-<p class="ayuda">Completa la verificación para poder  el registro.</p>
 
-<div class="campo">
-  <p class="pregunta">Verificación antispam *</p>
-  <p class="ayuda">
-    Completa la verificación para poder enviar el registro.
-  </p>
-  <div id="turnstile"></div>
+<p class="ayuda">
+Completa la verificación para poder enviar el registro.
+</p>
+
+<div id="turnstile"></div>
+
 </div>
 
-
-<button type="submit" id="botonEnviar">Enviar iniciativa</button>
+<button type="submit" id="botonEnviar">
+Enviar iniciativa
+</button>
 
 <div id="mensaje" role="status" aria-live="polite"></div>
 
 </form>
 </main>
 
-
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
-/*
- * IMPORTANTE:
- * Después de crear la nueva implementación de Apps Script,
- * reemplazaremos esta dirección por la URL nueva que termina en /exec.
- */
+
+/* CONEXIÓN CON APPS SCRIPT */
+
 const API_URL = "https://script.google.com/macros/s/AKfycbwQtsNFbvg6ajq7hAAd2GW59OTMkS2fQ8LKQaAc6WKX7HpWls0pjK4epaMvBkku6MYB/exec";
-
-
-/* MUNICIPIOS */
-
-let municipios = [];
-
-const selectorMunicipio = document.getElementById("municipio");
-
-function renderMunicipios(lista, seleccionado = "") {
-  selectorMunicipio.innerHTML = "";
-
-  const inicial = document.createElement("option");
-  inicial.value = "";
-  inicial.textContent = "Selecciona un municipio";
-  selectorMunicipio.appendChild(inicial);
-
-  // Conservar el municipio seleccionado aunque no coincida
-  // con el texto que se está buscando.
-  if (seleccionado && !lista.includes(seleccionado)) {
-    const opcionActual = document.createElement("option");
-    opcionActual.value = seleccionado;
-    opcionActual.textContent = seleccionado;
-    opcionActual.selected = true;
-    selectorMunicipio.appendChild(opcionActual);
-  }
-
-  lista.forEach(municipio => {
-    const opcion = document.createElement("option");
-    opcion.value = municipio;
-    opcion.textContent = municipio;
-
-    if (municipio === seleccionado) {
-      opcion.selected = true;
-    }
-
-    selectorMunicipio.appendChild(opcion);
-  });
-}
-
-fetch("https://enhuertando.github.io/municipios_oaxaca.json")
-  .then(respuesta => {
-    if (!respuesta.ok) {
-      throw new Error("No se pudo cargar la lista.");
-    }
-    return respuesta.json();
-  })
-  .then(datos => {
-    municipios = datos;
-    renderMunicipios(municipios);
-  })
-  .catch(error => {
-    console.error(error);
-    selectorMunicipio.innerHTML =
-      '<option value="">No se pudo cargar la lista</option>';
-
-    mostrarMensaje(
-      "No fue posible cargar los municipios. Intenta recargar la página.",
-      "error"
-    );
-  });
-
-document.getElementById("busquedaMunicipio")
-  .addEventListener("input", function() {
-    const texto = this.value.trim().toLowerCase();
-    const seleccionado = selectorMunicipio.value;
-
-    const filtrados = municipios.filter(municipio =>
-      municipio.toLowerCase().includes(texto)
-    );
-
-    renderMunicipios(filtrados, seleccionado);
-  });
-
-/* MAPA */
-
-const ZOCALO = [17.061247, -96.722089];
-
-const mapa = L.map("map").setView([17.07, -96.72], 8);
-
-L.tileLayer(
-  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  { attribution: "© OpenStreetMap contributors" }
-).addTo(mapa);
-
-setTimeout(() => mapa.invalidateSize(), 400);
-
-let marcador = null;
-let modoAproximado = false;
-
-function actualizarEstado(texto) {
-  document.getElementById("estadoPin").textContent = texto;
-}
-
-function colocarMarcador(latlng, arrastrable) {
-  if (marcador) mapa.removeLayer(marcador);
-
-  marcador = L.marker(latlng, {
-    draggable: arrastrable
-  }).addTo(mapa);
-
-  if (arrastrable) {
-    marcador.on("dragend", () => {
-      actualizarEstado("Ubicación seleccionada. Puedes ajustar el marcador.");
-    });
-  }
-}
-
-mapa.on("click", function(evento) {
-  colocarMarcador(evento.latlng, true);
-
-  if (modoAproximado) {
-    actualizarEstado("Ubicación aproximada seleccionada. Comprueba que esté dentro del municipio y que no señale la dirección exacta.");
-  } else {
-    actualizarEstado("Ubicación seleccionada. Puedes ajustar el marcador.");
-  }
-});
-
-document.getElementById("aproximada").addEventListener("change", function() {
-  modoAproximado = this.checked;
-
-  // Al cambiar el modo, se elimina el marcador anterior
-  if (marcador) {
-    mapa.removeLayer(marcador);
-    marcador = null;
-  }
-
-  if (modoAproximado) {
-    actualizarEstado("Haz clic en una zona aproximada dentro de tu municipio. No marques la dirección exacta.");
-  } else {
-    actualizarEstado("Modo de ubicación exacta. Haz clic en el mapa para colocar el marcador.");
-  }
-});
-
-/* SELECCIONES MÚLTIPLES */
-
-function obtenerSeleccionados(nombre) {
-  return Array.from(
-    document.querySelectorAll('input[name="' + nombre + '"]:checked')
-  ).map(elemento => elemento.value);
-}
-
-document.getElementById("noAplica")
-  .addEventListener("change", function() {
-    if (this.checked) {
-      document.querySelectorAll('input[name="sectores"]')
-        .forEach(casilla => {
-          if (casilla !== this) casilla.checked = false;
-        });
-    }
-  });
-
-document.querySelectorAll('input[name="sectores"]')
-  .forEach(casilla => {
-    if (casilla.id !== "noAplica") {
-      casilla.addEventListener("change", function() {
-        if (this.checked) {
-          document.getElementById("noAplica").checked = false;
-        }
-      });
-    }
-  });
-
-
-/* TURNSTILE */
-
-let tokenTurnstile = "";
-
-function turnstileCargado() {
-  window.turnstile.render("#turnstile", {
-    sitekey: "0x4AAAAAAHINhiUgUN0baGw6",
-
-    callback: function(token) {
-      tokenTurnstile = token;
-    },
-
-    "expired-callback": function() {
-      tokenTurnstile = "";
-    },
-
-    "error-callback": function() {
-      tokenTurnstile = "";
-      mostrarMensaje(
-        "No se pudo completar la verificación antispam. Recarga la página e inténtalo de nuevo.",
-        "error"
-      );
-    }
-  });
-}
 
 
 /* MENSAJES */
@@ -730,24 +603,275 @@ function mostrarMensaje(texto, tipo) {
 }
 
 
-/* LIMPIAR FORMULARIO */
+/* MUNICIPIOS */
 
-function limpiarFormulario() {
-  document.getElementById("formulario").reset();
+let municipios = [];
 
-  if (marcador) mapa.removeLayer(marcador);
+const campoMunicipio = document.getElementById("municipio");
+const listaMunicipios = document.getElementById("listaMunicipios");
+const estadoMunicipios = document.getElementById("estadoMunicipios");
 
-  marcador = null;
-  modoAproximado = false;
-  tokenTurnstile = "";
+function normalizarMunicipio(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toUpperCase();
+}
 
-  actualizarEstado("Sin ubicación seleccionada.");
+function mostrarSugerenciasMunicipios(texto = "") {
 
-  if (window.turnstile) {
-    window.turnstile.reset();
+  const busqueda = normalizarMunicipio(texto);
+
+  const coincidencias = municipios.filter(municipio =>
+    normalizarMunicipio(municipio).includes(busqueda)
+  );
+
+  listaMunicipios.innerHTML = "";
+
+  coincidencias.forEach(municipio => {
+    const opcion = document.createElement("option");
+    opcion.value = municipio;
+    listaMunicipios.appendChild(opcion);
+  });
+
+  if (municipios.length === 0) {
+    estadoMunicipios.textContent = "La lista de municipios todavía no está disponible.";
+  } else if (coincidencias.length === 0) {
+    estadoMunicipios.textContent = "No encontramos coincidencias. Revisa el nombre.";
+  } else {
+    estadoMunicipios.textContent =
+      coincidencias.length + " municipio(s) disponible(s). Selecciona una sugerencia.";
+  }
+}
+
+function obtenerMunicipioValido() {
+
+  const valor = normalizarMunicipio(campoMunicipio.value);
+
+  return municipios.find(municipio =>
+    normalizarMunicipio(municipio) === valor
+  ) || "";
+}
+
+campoMunicipio.addEventListener("focus", function() {
+  mostrarSugerenciasMunicipios(this.value);
+});
+
+campoMunicipio.addEventListener("input", function() {
+  mostrarSugerenciasMunicipios(this.value);
+});
+
+campoMunicipio.addEventListener("change", function() {
+
+  const municipio = obtenerMunicipioValido();
+
+  if (municipio) {
+    campoMunicipio.value = municipio;
+    estadoMunicipios.textContent = "Municipio seleccionado: " + municipio;
+  }
+});
+
+fetch("https://enhuertando.github.io/municipios_oaxaca.json")
+  .then(respuesta => {
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar el archivo de municipios.");
+    }
+    return respuesta.json();
+  })
+  .then(datos => {
+
+    if (!Array.isArray(datos)) {
+      throw new Error("El archivo de municipios no contiene una lista válida.");
+    }
+
+    municipios = datos
+      .filter(municipio => typeof municipio === "string")
+      .map(municipio => municipio.trim())
+      .filter(Boolean);
+
+    if (municipios.length === 0) {
+      throw new Error("La lista de municipios está vacía.");
+    }
+
+    mostrarSugerenciasMunicipios("");
+
+    estadoMunicipios.textContent =
+      "Lista disponible. Escribe para buscar y selecciona tu municipio.";
+
+  })
+  .catch(error => {
+
+    console.error("Error al cargar municipios:", error);
+
+    estadoMunicipios.textContent =
+      "No se pudo cargar la lista de municipios. Recarga la página.";
+
+    mostrarMensaje(
+      "No fue posible cargar los municipios. Intenta recargar la página.",
+      "error"
+    );
+
+  });
+
+
+/* MAPA */
+
+const mapa = L.map("map").setView([17.07, -96.72], 8);
+
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    attribution: "© OpenStreetMap contributors"
+  }
+).addTo(mapa);
+
+setTimeout(() => mapa.invalidateSize(), 400);
+
+let marcador = null;
+let modoAproximado = false;
+
+function actualizarEstado(texto) {
+  document.getElementById("estadoPin").textContent = texto;
+}
+
+function textoEstadoUbicacion() {
+  return modoAproximado
+    ? "Ubicación aproximada seleccionada. Comprueba que esté dentro del municipio y que no señale la dirección exacta."
+    : "Ubicación seleccionada. Puedes ajustar el marcador.";
+}
+
+function colocarMarcador(latlng, arrastrable) {
+
+  if (marcador) {
+    mapa.removeLayer(marcador);
   }
 
-  renderMunicipios(municipios);
+  marcador = L.marker(latlng, {
+    draggable: arrastrable
+  }).addTo(mapa);
+
+  if (arrastrable) {
+    marcador.on("dragend", function() {
+      actualizarEstado(textoEstadoUbicacion());
+    });
+  }
+}
+
+mapa.on("click", function(evento) {
+
+  colocarMarcador(evento.latlng, true);
+
+  actualizarEstado(textoEstadoUbicacion());
+
+});
+
+document.getElementById("aproximada")
+  .addEventListener("change", function() {
+
+    modoAproximado = this.checked;
+
+    if (marcador) {
+      mapa.removeLayer(marcador);
+      marcador = null;
+    }
+
+    if (modoAproximado) {
+
+      actualizarEstado(
+        "Haz clic en una zona aproximada dentro de tu municipio. No marques la dirección exacta."
+      );
+
+    } else {
+
+      actualizarEstado(
+        "Modo de ubicación exacta. Haz clic en el mapa para colocar el marcador."
+      );
+
+    }
+
+  });
+
+
+/* SELECCIONES MÚLTIPLES */
+
+function obtenerSeleccionados(nombre) {
+
+  return Array.from(
+    document.querySelectorAll(
+      'input[name="' + nombre + '"]:checked'
+    )
+  ).map(elemento => elemento.value);
+
+}
+
+document.getElementById("noAplica")
+  .addEventListener("change", function() {
+
+    if (this.checked) {
+
+      document.querySelectorAll('input[name="sectores"]')
+        .forEach(casilla => {
+
+          if (casilla !== this) {
+            casilla.checked = false;
+          }
+
+        });
+
+    }
+
+  });
+
+document.querySelectorAll('input[name="sectores"]')
+  .forEach(casilla => {
+
+    if (casilla.id !== "noAplica") {
+
+      casilla.addEventListener("change", function() {
+
+        if (this.checked) {
+          document.getElementById("noAplica").checked = false;
+        }
+
+      });
+
+    }
+
+  });
+
+
+/* TURNSTILE */
+
+let tokenTurnstile = "";
+
+function turnstileCargado() {
+
+  window.turnstile.render("#turnstile", {
+
+    sitekey: "0x4AAAAAAHINhiUgUN0baGw6",
+
+    callback: function(token) {
+      tokenTurnstile = token;
+    },
+
+    "expired-callback": function() {
+      tokenTurnstile = "";
+    },
+
+    "error-callback": function() {
+
+      tokenTurnstile = "";
+
+      mostrarMensaje(
+        "No se pudo completar la verificación antispam. Recarga la página e inténtalo de nuevo.",
+        "error"
+      );
+
+    }
+
+  });
+
 }
 
 
@@ -760,72 +884,124 @@ document.getElementById("formulario")
 
     const boton = document.getElementById("botonEnviar");
 
-    if (API_URL.indexOf("PEGA_AQUI") !== -1) {
-      mostrarMensaje("Todavía falta configurar la dirección de conexión. No se envió el registro.", "error");
-      return;
-    }
-
     if (!document.getElementById("nombre").value.trim()) {
-      mostrarMensaje("Escribe el nombre de la iniciativa.", "error");
+
+      mostrarMensaje(
+        "Escribe el nombre de la iniciativa.",
+        "error"
+      );
+
       return;
     }
 
     const tipos = obtenerSeleccionados("tipo");
 
     if (tipos.length === 0) {
-      mostrarMensaje("Selecciona al menos un tipo de iniciativa.", "error");
+
+      mostrarMensaje(
+        "Selecciona al menos un tipo de iniciativa.",
+        "error"
+      );
+
       return;
     }
 
-    if (!selectorMunicipio.value) {
-      mostrarMensaje("Selecciona un municipio.", "error");
+    const municipioSeleccionado = obtenerMunicipioValido();
+
+    if (!municipioSeleccionado) {
+
+      mostrarMensaje(
+        "Escribe y selecciona un municipio válido de la lista de sugerencias.",
+        "error"
+      );
+
+      campoMunicipio.focus();
+
       return;
     }
 
     if (!marcador) {
-      mostrarMensaje("Selecciona una ubicación en el mapa o marca la opción de ubicación aproximada.", "error");
+
+      mostrarMensaje(
+        "Selecciona una ubicación en el mapa.",
+        "error"
+      );
+
       return;
     }
 
     if (!document.getElementById("consentimiento").checked) {
-      mostrarMensaje("Es necesario aceptar el Aviso de Privacidad.", "error");
+
+      mostrarMensaje(
+        "Es necesario aceptar el Aviso de Privacidad.",
+        "error"
+      );
+
       return;
     }
 
     if (!tokenTurnstile) {
-      mostrarMensaje("Completa la verificación antispam.", "error");
+
+      mostrarMensaje(
+        "Completa la verificación antispam.",
+        "error"
+      );
+
       return;
     }
 
     const ubicacion = marcador.getLatLng();
 
     const datos = {
+
       nombre: document.getElementById("nombre").value.trim(),
+
       breve_descripcion: document.getElementById("descripcion").value.trim(),
+
       tipo_iniciativa: tipos,
+
       actividades_servicios: obtenerSeleccionados("actividades"),
+
       sectores_que_encabezan: obtenerSeleccionados("sectores"),
-      municipio: selectorMunicipio.value,
+
+      municipio: municipioSeleccionado,
+
       latitud: ubicacion.lat,
+
       longitud: ubicacion.lng,
+
       contacto_publico: document.getElementById("contacto").value.trim(),
+
       consentimiento: true,
+
       ubicacion_aproximada: modoAproximado
+
     };
 
     const parametros = new URLSearchParams();
+
     parametros.append("data", JSON.stringify(datos));
+
     parametros.append("turnstileToken", tokenTurnstile);
 
     boton.disabled = true;
     boton.textContent = "Enviando...";
-    mostrarMensaje("Enviando tu registro. Por favor espera...", "exito");
+
+    mostrarMensaje(
+      "Enviando tu registro. Por favor espera...",
+      "exito"
+    );
 
     try {
+
       await fetch(API_URL, {
+
         method: "POST",
+
         mode: "no-cors",
+
         body: parametros
+
       });
 
       mostrarMensaje(
@@ -833,17 +1009,22 @@ document.getElementById("formulario")
         "exito"
       );
 
-
     } catch (error) {
+
       console.error(error);
+
       mostrarMensaje(
         "No fue posible enviar la solicitud. Revisa tu conexión e inténtalo nuevamente.",
         "error"
       );
+
     } finally {
+
       boton.disabled = false;
       boton.textContent = "Enviar iniciativa";
+
     }
+
   });
 
 </script>
